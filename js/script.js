@@ -292,6 +292,7 @@ categoryFilter.addEventListener("change", filterTopics);
 function openTopic(topicId) {
   if (!topics[topicId]) return;
 
+  document.getElementById("communityInfo").hidden = true;
   currentTopic = topicId;
   currentLesson = 0;
 
@@ -775,6 +776,7 @@ const nextQuestionButton =
 function openChallengeHome() {
 
   // Hide dashboard learning content
+  document.getElementById("communityInfo").hidden = true;
   document.getElementById("simulatorSection").hidden = true;
   document.getElementById("courses").hidden = true;
   document.querySelector(".stats-grid").hidden = true;
@@ -800,6 +802,7 @@ function restoreDashboard() {
   document.getElementById("simulatorSection").hidden = true;
   lessonPanel.hidden = true;
 
+  document.getElementById("communityInfo").hidden = false;
   document.getElementById("courses").hidden = false;
   document.querySelector(".stats-grid").hidden = false;
   document.querySelector(".welcome-banner").hidden = false;
@@ -1410,6 +1413,7 @@ const simNext = document.getElementById("simNext");
 
 function openSimulator() {
   // Hide the other features
+  document.getElementById("communityInfo").hidden = true;
   document.getElementById("courses").hidden = true;
   document.querySelector(".stats-grid").hidden = true;
   document.querySelector(".welcome-banner").hidden = true;
