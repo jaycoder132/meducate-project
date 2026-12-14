@@ -204,6 +204,7 @@
           <select id="categoryFilter" aria-label="Filter topics">
             <option value="all">All Categories</option>
             <option value="disease">Disease Awareness</option>
+            <option value="lifestyle">Healthy Living</option>
             <option value="safety">Health Safety</option>
             <option value="literacy">Digital Literacy</option>
           </select>
@@ -222,8 +223,11 @@
               <span class="course-tag">Disease Awareness</span>
             </div>
             <div class="course-body">
-              <h3>Hypertension</h3>
-              <p>Understand blood pressure, prevention, and healthy habits.</p>
+              <h3>Understanding Hypertension</h3>
+              <p>
+                Learn about high blood pressure, its warning signs,
+                proper monitoring, and ways to protect your health.
+              </p>
               <div class="progress-track">
                 <div class="progress-fill" id="bar-hypertension"></div>
               </div>
@@ -234,19 +238,21 @@
             </div>
           </article>
 
-          <article class="course-card" data-category="disease"
-                   data-title="diabetes mellitus blood sugar">
+          <article class="course-card" data-category="lifestyle"
+            data-title="healthy filipino lifestyle nutrition exercise sodium salt">
             <div class="course-cover diabetes">
-              <img
-                src="images/diabetes.jpg"
-                alt="Blood glucose monitoring for diabetes"
+              <img src="images/lifestyle.jpg" alt="Healthy Filipino food with vegetables and fish"
                 class="course-image"
               >
-              <span class="course-tag">Disease Awareness</span>
+              <span class="course-tag">Healthy Living</span>
             </div>
             <div class="course-body">
-              <h3>Diabetes Mellitus</h3>
-              <p>Learn about blood sugar, nutrition, and self-care.</p>
+              <h3>Healthy Filipino Lifestyle</h3>
+              <p>
+                Discover healthier Filipino food choices,
+                physical activities, and habits that support
+                blood pressure management.
+              </p>
               <div class="progress-track">
                 <div class="progress-fill" id="bar-diabetes"></div>
               </div>
@@ -317,6 +323,31 @@
           ← Back to Health Topics
         </button>
 
+        
+      <!-- MODULE LANGUAGE SELECTOR -->
+      <div class="language-toolbar">
+        <span class="language-label">
+          Learning Language / Wika
+        </span>
+        <div class="language-options">
+          <button
+            id="englishLanguage"
+            class="language-button active"
+            aria-pressed="true"
+          >
+            English
+          </button>
+          <button
+            id="filipinoLanguage"
+            class="language-button"
+            aria-pressed="false"
+          >
+            Filipino
+          </button>
+        </div>
+      </div>
+
+
         <div class="module-header">
           <p class="eyebrow">MEDUCATE LEARNING MODULE</p>
           <h2 id="lessonTitle">Health Topic</h2>
@@ -366,6 +397,20 @@
               </button>
 
               <p id="answerFeedback" aria-live="polite"></p>
+            </div>
+
+            <!-- LESSON REFERENCES -->
+            <div id="lessonReferences" class="lesson-references">
+              <div class="reference-heading">
+                <span class="reference-icon">✓</span>
+                <div>
+                  <h4 id="referenceTitle">Credible Health Sources</h4>
+                  <p id="referenceDescription">
+                    Learn more from trusted health organizations.
+                  </p>
+                </div>
+              </div>
+              <div id="referenceLinks"></div>
             </div>
 
             <!-- NAVIGATION BUTTONS -->
@@ -681,6 +726,7 @@
   </div>
 
   <!-- Our JavaScript file -->
+  <script src="./js/lessons.js"></script>
   <script src="./js/script.js"></script>
 </body>
 </html>

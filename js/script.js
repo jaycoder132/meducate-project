@@ -6,216 +6,10 @@
 
 // 1. EDUCATIONAL CONTENT
 
-const topics = {
-  hypertension: {
-    title: "Hypertension",
-    description: "Understanding high blood pressure and heart health.",
-    lessons: [
-      {
-        title: "What Is Hypertension?",
-        text: "Hypertension means blood pressure that stays too high over time. Blood pressure measures the force of blood against artery walls.",
-        points: [
-          "Blood pressure is recorded using two numbers.",
-          "Systolic pressure is the top number.",
-          "Diastolic pressure is the bottom number.",
-          "Hypertension often has no noticeable symptoms."
-        ],
-        tip: "Regular blood pressure measurement is important because you may feel well even when your blood pressure is high."
-      },
-      {
-        title: "Risk Factors",
-        text: "Some factors increase the likelihood of developing hypertension.",
-        points: [
-          "High sodium intake",
-          "Physical inactivity",
-          "Excess body weight",
-          "Smoking and excessive alcohol consumption",
-          "Family history and increasing age"
-        ],
-        tip: "Some risk factors cannot be changed, but healthy lifestyle choices can help lower risk."
-      },
-      {
-        title: "Prevention and Management",
-        text: "Healthy habits and appropriate medical care can help control blood pressure.",
-        points: [
-          "Eat a balanced diet with less sodium.",
-          "Exercise regularly as appropriate.",
-          "Avoid smoking.",
-          "Monitor blood pressure as advised.",
-          "Take prescribed medicines as directed."
-        ],
-        tip: "Do not stop blood pressure medication without consulting your healthcare professional."
-      }
-    ],
-    question: {
-      text: "Which statement about hypertension is correct?",
-      options: [
-        "Hypertension always causes headaches.",
-        "Hypertension may have no noticeable symptoms.",
-        "Medication can be stopped when you feel better."
-      ],
-      correct: 1,
-      explanation: "Correct. Many people with hypertension have no symptoms, so regular monitoring is important."
-    }
-  },
+// MEDUCATE 2.0 - LEARNING LANGUAGE
+let currentLanguage = "en";
+let topics = englishTopics;
 
-  diabetes: {
-    title: "Diabetes Mellitus",
-    description: "Understanding blood glucose and diabetes self-care.",
-    lessons: [
-      {
-        title: "What Is Diabetes?",
-        text: "Diabetes is a chronic condition in which blood glucose becomes too high because the body does not make enough insulin or cannot use insulin effectively.",
-        points: [
-          "Insulin helps glucose enter body cells.",
-          "Type 1 and type 2 diabetes have different causes.",
-          "High blood glucose can damage organs over time.",
-          "Diabetes requires appropriate ongoing management."
-        ],
-        tip: "Diabetes management plans differ from person to person."
-      },
-      {
-        title: "Common Symptoms",
-        text: "Some people with diabetes experience symptoms, while others may have few or none.",
-        points: [
-          "Frequent urination",
-          "Increased thirst",
-          "Unexplained weight loss",
-          "Fatigue",
-          "Blurred vision"
-        ],
-        tip: "Symptoms alone cannot confirm diabetes. A healthcare professional may recommend blood tests."
-      },
-      {
-        title: "Healthy Diabetes Management",
-        text: "Diabetes care includes education, healthy habits, monitoring, and prescribed treatment.",
-        points: [
-          "Follow an individualized meal plan.",
-          "Stay physically active as appropriate.",
-          "Monitor glucose when recommended.",
-          "Take prescribed medicines correctly.",
-          "Attend regular healthcare appointments."
-        ],
-        tip: "Do not replace prescribed diabetes treatment with unverified online remedies."
-      }
-    ],
-    question: {
-      text: "Which action supports safe diabetes management?",
-      options: [
-        "Stop medication when symptoms disappear.",
-        "Use an online cure instead of prescribed treatment.",
-        "Follow the care plan recommended by your healthcare team."
-      ],
-      correct: 2,
-      explanation: "Correct. Following an individualized care plan helps support safe diabetes management."
-    }
-  },
-
-  medication: {
-    title: "Medication Safety",
-    description: "Understanding safe medicine use and medication labels.",
-    lessons: [
-      {
-        title: "Understanding Medication Labels",
-        text: "Medication labels provide important instructions for using medicines safely.",
-        points: [
-          "Check the medicine name.",
-          "Read the prescribed dose and instructions.",
-          "Check the expiration date.",
-          "Review warnings and storage instructions.",
-          "Ask a pharmacist about unclear directions."
-        ],
-        tip: "Never guess a medicine's dose when the label or instructions are unclear."
-      },
-      {
-        title: "Safe Medication Practices",
-        text: "Following correct medication practices helps prevent avoidable harm.",
-        points: [
-          "Take medicines according to the prescription.",
-          "Do not share prescription medicines.",
-          "Keep an updated medication list.",
-          "Ask before combining medicines or supplements.",
-          "Store medicines safely away from children."
-        ],
-        tip: "Ask a healthcare professional what to do if you miss a dose; instructions depend on the medicine."
-      },
-      {
-        title: "Avoiding Medication Misinformation",
-        text: "Not all medication advice found online is reliable.",
-        points: [
-          "Be cautious about miracle-cure advertisements.",
-          "Check the source of medication information.",
-          "Avoid buying medicines from suspicious sellers.",
-          "Do not change treatment based only on social media.",
-          "Consult a licensed healthcare professional."
-        ],
-        tip: "A product being called natural does not automatically make it safe."
-      }
-    ],
-    question: {
-      text: "What should you do if medication instructions are unclear?",
-      options: [
-        "Guess the correct dose.",
-        "Ask a pharmacist or healthcare professional.",
-        "Follow a random social media comment."
-      ],
-      correct: 1,
-      explanation: "Correct. A pharmacist or healthcare professional can clarify medication instructions."
-    }
-  },
-
-  literacy: {
-    title: "Digital Health Literacy",
-    description: "Finding, understanding, and evaluating online health information.",
-    lessons: [
-      {
-        title: "What Is Digital Health Literacy?",
-        text: "Digital health literacy involves finding, understanding, evaluating, and using health information from digital sources.",
-        points: [
-          "Searching for health information online",
-          "Understanding digital health resources",
-          "Evaluating the credibility of information",
-          "Using information to support informed decisions"
-        ],
-        tip: "Online information can support learning, but it does not replace individualized professional care."
-      },
-      {
-        title: "Identifying Reliable Sources",
-        text: "Reliable health resources should provide accurate, transparent, and evidence-based information.",
-        points: [
-          "Check who wrote or reviewed the information.",
-          "Look for credible medical organizations.",
-          "Check the publication or review date.",
-          "Look for supporting scientific evidence.",
-          "Compare important claims with trusted sources."
-        ],
-        tip: "A professional-looking website is not automatically a trustworthy source."
-      },
-      {
-        title: "Recognizing Misinformation",
-        text: "Health misinformation includes false or misleading claims that may influence health decisions.",
-        points: [
-          "Watch for claims of guaranteed cures.",
-          "Be cautious about sensational headlines.",
-          "Check whether evidence is provided.",
-          "Avoid sharing unverified medical claims.",
-          "Protect personal health information online."
-        ],
-        tip: "Before sharing a health claim, verify it using trustworthy sources."
-      }
-    ],
-    question: {
-      text: "Which is a good way to check online health information?",
-      options: [
-        "Trust a post because it has many likes.",
-        "Believe every advertisement with testimonials.",
-        "Check the author, evidence, date, and source."
-      ],
-      correct: 2,
-      explanation: "Correct. Checking the author, evidence, date, and source helps evaluate credibility."
-    }
-  }
-};
 
 
 // 2. SAVED PROGRESS
@@ -292,18 +86,31 @@ categoryFilter.addEventListener("change", filterTopics);
 function openTopic(topicId) {
   if (!topics[topicId]) return;
 
+  // Hide dashboard sections
   document.getElementById("communityInfo").hidden = true;
+  document.getElementById("courses").hidden = true;
+  document.querySelector(".welcome-banner").hidden = true;
+  document.querySelector(".stats-grid").hidden = true;
+
+  // Hide other features
+  document.getElementById("mythFactSection").hidden = true;
+  document.getElementById("simulatorSection").hidden = true;
+
+  // Set the selected learning topic
   currentTopic = topicId;
   currentLesson = 0;
 
   lessonTitle.textContent = topics[topicId].title;
   lessonDescription.textContent = topics[topicId].description;
 
-  document.getElementById("courses").hidden = true;
+  // Display the learning module
   lessonPanel.hidden = false;
 
   showLesson();
-  lessonPanel.scrollIntoView({ behavior: "smooth" });
+
+  lessonPanel.scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 
@@ -333,7 +140,7 @@ function showLesson() {
   navigation.innerHTML = "";
 
   const names = topic.lessons.map(lesson => lesson.title);
-  names.push("Knowledge Check");
+  names.push(currentLanguage === "fil" ? "Pagsusuri ng Kaalaman" : "Knowledge Check");
 
   names.forEach((name, index) => {
     const button = document.createElement("button");
@@ -396,7 +203,7 @@ function showLesson() {
     document.getElementById("lessonBadge").textContent =
       "KNOWLEDGE CHECK";
 
-    contentTitle.textContent = "Test Your Knowledge";
+    contentTitle.textContent = currentLanguage === "fil" ? "Subukin ang Iyong Kaalaman" : "Test Your Knowledge";
     contentBody.innerHTML = "";
 
     knowledgeCheck.hidden = false;
@@ -410,6 +217,8 @@ function showLesson() {
     : "Next Lesson →";
 
   nextButton.disabled = isQuestion && !answerChecked;
+  showModuleReferences();
+  updateLearningLabels();
 }
 
 
@@ -450,29 +259,42 @@ function showQuestion() {
 
 
 // 8. CHECK THE ANSWER
+  document.getElementById("checkAnswerButton")
+    .addEventListener("click", () => {
+      const isFilipino = currentLanguage === "fil";
+      if (selectedAnswer === null) {
+        answerFeedback.textContent = isFilipino
+          ? "Pumili muna ng sagot."
+          : "Please select an answer first.";
+        return;
+      }
+      const question =
+        topics[currentTopic].question;
+      const correct =
+        selectedAnswer === question.correct;
+      if (correct) {
+        answerFeedback.textContent =
+          (
+            isFilipino
+              ? "Tama! "
+              : "Correct! "
+          ) + question.explanation;
+        answerFeedback.className = "correct";
+        answerChecked = true;
+        nextButton.disabled = false;
+      } else {
+        answerFeedback.textContent =
+          (
+            isFilipino
+              ? "Subukan muli. "
+              : "Not quite. Try again. "
+          ) + question.explanation;
+        answerFeedback.className = "incorrect";
+        answerChecked = false;
+        nextButton.disabled = true;
+      }
+    });
 
-document.getElementById("checkAnswerButton")
-  .addEventListener("click", () => {
-
-    if (selectedAnswer === null) {
-      answerFeedback.textContent = "Please select an answer first.";
-      return;
-    }
-
-    const question = topics[currentTopic].question;
-    const correct = selectedAnswer === question.correct;
-
-    answerFeedback.textContent = correct
-      ? question.explanation
-      : "Not quite. " + question.explanation;
-
-    answerFeedback.className = correct
-      ? "correct"
-      : "incorrect";
-
-    answerChecked = true;
-    nextButton.disabled = false;
-  });
 
 
 // 9. PREVIOUS AND NEXT BUTTONS
@@ -513,7 +335,11 @@ function completeModule() {
   document.getElementById("lessonProgressBar").style.width = "100%";
   document.getElementById("lessonPercentage").textContent = "100%";
 
-  alert("Congratulations! You completed this Meducate module.");
+  alert(
+    currentLanguage === "fil"
+      ? "Mahusay! Natapos mo ang aralin sa Meducate."
+      : "Congratulations! You completed this Meducate module."
+  );
 
   returnToDashboard();
 }
@@ -828,8 +654,15 @@ function startChallenge(topicId) {
   challengeResults.hidden = true;
   challengeGame.hidden = false;
 
+  const challengeTitles = {
+  hypertension: "Hypertension",
+  diabetes: "Diabetes Mellitus",
+  medication: "Medication Safety",
+  literacy: "Digital Health Literacy"
+  };
+
   document.getElementById("gameTopicName").textContent =
-    topics[topicId].title;
+    challengeTitles[topicId];
 
   showChallengeQuestion();
 }
@@ -1632,3 +1465,227 @@ document.getElementById("simBack")
   .addEventListener("click", () => {
     restoreDashboard();
   });
+
+
+// =========================================
+// REVISION 02 - LANGUAGE SWITCHING
+// =========================================
+
+function changeLearningLanguage(language) {
+
+  if (language !== "en" && language !== "fil") return;
+
+  currentLanguage = language;
+
+  topics = language === "fil"
+    ? filipinoTopics
+    : englishTopics;
+
+  const englishButton =
+    document.getElementById("englishLanguage");
+
+  const filipinoButton =
+    document.getElementById("filipinoLanguage");
+
+  englishButton.classList.toggle(
+    "active",
+    language === "en"
+  );
+
+  filipinoButton.classList.toggle(
+    "active",
+    language === "fil"
+  );
+
+  englishButton.setAttribute(
+    "aria-pressed",
+    language === "en"
+  );
+
+  filipinoButton.setAttribute(
+    "aria-pressed",
+    language === "fil"
+  );
+
+  lessonPanel.lang = language;
+
+  // Update the open learning module
+
+  if (currentTopic && !lessonPanel.hidden) {
+
+    lessonTitle.textContent =
+      topics[currentTopic].title;
+
+    lessonDescription.textContent =
+      topics[currentTopic].description;
+
+    showLesson();
+
+  }
+}
+
+
+// CONNECT LANGUAGE BUTTONS
+
+document.getElementById("englishLanguage")
+  .addEventListener("click", () => {
+    changeLearningLanguage("en");
+  });
+
+document.getElementById("filipinoLanguage")
+  .addEventListener("click", () => {
+    changeLearningLanguage("fil");
+  });
+
+
+// =========================================
+// DISPLAY CREDIBLE REFERENCES
+// =========================================
+
+function showModuleReferences() {
+
+  const container =
+    document.getElementById("referenceLinks");
+
+  const references =
+    moduleReferences[currentTopic] || [];
+
+  container.innerHTML = "";
+
+  references.forEach(reference => {
+
+    const link = document.createElement("a");
+
+    link.className = "reference-link";
+    link.href = reference.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const organization =
+      document.createElement("strong");
+
+    organization.textContent =
+      reference.organization;
+
+    const title =
+      document.createElement("span");
+
+    title.textContent =
+      reference.title + " ↗";
+
+    link.appendChild(organization);
+    link.appendChild(title);
+
+    container.appendChild(link);
+
+  });
+
+}
+
+
+// =========================================
+// TRANSLATE LEARNING INTERFACE
+// =========================================
+
+function updateLearningLabels() {
+
+  const isFilipino = currentLanguage === "fil";
+
+  document.querySelector(".module-header .eyebrow").textContent =
+  isFilipino
+    ? "MEDUCATE - ARALING PANGKALUSUGAN"
+    : "MEDUCATE LEARNING MODULE";
+
+  const topic = topics[currentTopic];
+
+  const total = topic.lessons.length + 1;
+
+  const isQuestion =
+    currentLesson === topic.lessons.length;
+
+  document.getElementById("backButton").textContent =
+    isFilipino
+      ? "← Bumalik sa mga Paksa"
+      : "← Back to Health Topics";
+
+  document.querySelector(".lesson-sidebar h3").textContent =
+    isFilipino
+      ? "Mga Nilalaman"
+      : "Module Contents";
+
+  document.getElementById("lessonCounter").textContent =
+    isFilipino
+      ? `Hakbang ${currentLesson + 1} sa ${total}`
+      : `Step ${currentLesson + 1} of ${total}`;
+
+  previousButton.textContent =
+    isFilipino
+      ? "← Nakaraan"
+      : "← Previous";
+
+  nextButton.textContent = isQuestion
+    ? (
+        isFilipino
+          ? "Tapusin ang Aralin ✓"
+          : "Finish Module ✓"
+      )
+    : (
+        isFilipino
+          ? "Susunod na Aralin →"
+          : "Next Lesson →"
+      );
+
+  document.getElementById("checkAnswerButton").textContent =
+    isFilipino
+      ? "Suriin ang Sagot"
+      : "Check Answer";
+
+  document.querySelector(".knowledge-check h3").textContent =
+    isFilipino
+      ? "Pagsusuri ng Kaalaman"
+      : "Quick Knowledge Check";
+
+  document.getElementById("referenceTitle").textContent =
+    isFilipino
+      ? "Mapagkakatiwalaang Sanggunian"
+      : "Credible Health Sources";
+
+  document.getElementById("referenceDescription").textContent =
+    isFilipino
+      ? "Magbasa pa mula sa mga mapagkakatiwalaang organisasyon."
+      : "Learn more from trusted health organizations.";
+
+  document.getElementById("lessonBadge").textContent =
+    isQuestion
+      ? (
+          isFilipino
+            ? "PAGSUSURI NG KAALAMAN"
+            : "KNOWLEDGE CHECK"
+        )
+      : (
+          isFilipino
+            ? `ARALIN ${currentLesson + 1}`
+            : `LESSON ${currentLesson + 1}`
+        );
+
+  const tipHeading =
+    document.querySelector("#contentBody .health-tip strong");
+
+  if (tipHeading) {
+    tipHeading.textContent =
+      isFilipino
+        ? "Payo sa Kalusugan"
+        : "Health Tip";
+  }
+
+  if (isQuestion) {
+
+    contentTitle.textContent =
+      isFilipino
+        ? "Subukin ang Iyong Kaalaman"
+        : "Test Your Knowledge";
+
+  }
+
+}
+

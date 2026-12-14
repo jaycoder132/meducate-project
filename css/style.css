@@ -1841,3 +1841,250 @@ h1 {
   }
 
 }
+
+
+/* ========================================
+   MEDUCATE 2.0
+   REVISION 02 - LEARNING MODULES
+======================================== */
+
+/* LANGUAGE TOOLBAR */
+
+.language-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.language-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #526f75;
+}
+
+.language-options {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: #eaf7f6;
+  border: 1px solid #d3eae7;
+  border-radius: 12px;
+}
+
+.language-button {
+  background: transparent;
+  border: none;
+  color: #087f83;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.language-button:hover {
+  background: #d3eae7;
+}
+
+.language-button.active {
+  background: #087f83;
+  color: white;
+}
+
+
+/* IMPROVED LESSON READABILITY */
+
+.lesson-content h2 {
+  font-size: 25px;
+  line-height: 1.5;
+}
+
+.lesson-content p,
+.lesson-content li {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #183b46;
+}
+
+.lesson-content li {
+  margin-bottom: 13px;
+}
+
+.lesson-nav-button {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.module-header p {
+  font-size: 14px;
+}
+
+.health-tip {
+  padding: 22px;
+}
+
+.health-tip strong {
+  font-size: 16px;
+}
+
+.health-tip p {
+  font-size: 14px;
+}
+
+.answer-option {
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 17px;
+}
+
+.complete-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* CREDIBLE REFERENCE SECTION */
+
+.lesson-references {
+  background: white;
+  border: 1px solid #d3eae7;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 28px;
+}
+
+.reference-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.reference-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #eaf7f6;
+  color: #087f83;
+  border-radius: 10px;
+  flex-shrink: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.reference-heading h4 {
+  color: #183b46;
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.reference-heading p {
+  color: #526f75;
+  font-size: 12px;
+  margin: 0;
+}
+
+#referenceLinks {
+  display: grid;
+  gap: 12px;
+}
+
+.reference-link {
+  display: block;
+  background: #f4faf9;
+  border: 1px solid #d3eae7;
+  padding: 16px;
+  border-radius: 11px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.reference-link:hover {
+  border-color: #087f83;
+  background: #eaf7f6;
+}
+
+.reference-link strong {
+  display: block;
+  color: #183b46;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.reference-link span {
+  display: block;
+  color: #087f83;
+  font-size: 12px;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.language-button:focus-visible,
+.reference-link:focus-visible,
+.answer-option:focus-visible,
+.lesson-nav-button:focus-visible {
+  outline: 3px solid #087f83;
+  outline-offset: 3px;
+}
+
+
+/* SMALLER BROWSER WINDOWS */
+
+@media (max-width: 700px) {
+
+  .language-toolbar {
+    justify-content: flex-start;
+  }
+
+  .lesson-content h2 {
+    font-size: 21px;
+  }
+
+  .lesson-content p,
+  .lesson-content li {
+    font-size: 14px;
+  }
+
+  .lesson-references {
+    padding: 16px;
+  }
+
+}
+
+
+/* MEDUCATE 2.0 - IMPROVED PHOTO DISPLAY */
+
+.course-cover {
+  height: 230px;
+  display: block;
+}
+
+.course-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Individual photo positioning */
+
+.course-cover.hypertension .course-image {
+  object-position: center 50%;
+}
+
+.course-cover.diabetes .course-image {
+  object-position: center 55%;
+}
+
+.course-cover.medication .course-image {
+  object-position: center 65%;
+}
+
+.course-cover.literacy .course-image {
+  object-position: center 70%;
+}
