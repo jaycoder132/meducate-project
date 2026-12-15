@@ -15,16 +15,33 @@ let topics = englishTopics;
 // 2. SAVED PROGRESS
 
 const storageKey = "meducate-completed";
+
 let completed = [];
 
+// Remove old persistent learning data.
+
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
+  localStorage.removeItem(storageKey);
+} catch (error) {
+  console.warn("Unable to remove legacy progress data.");
+}
+
+// Retrieve temporary learning progress.
+
+try {
+
+  const saved = JSON.parse(
+    sessionStorage.getItem(storageKey)
+  );
+
   if (Array.isArray(saved)) {
     completed = saved.filter(id => topics[id]);
   }
+
 } catch {
   completed = [];
 }
+
 
 
 // 3. FIND HTML ELEMENTS
@@ -318,22 +335,29 @@ nextButton.addEventListener("click", () => {
 });
 
 
+
 // 10. COMPLETE THE MODULE
 
 function completeModule() {
+
   if (!completed.includes(currentTopic)) {
+
     completed.push(currentTopic);
 
-    localStorage.setItem(
+    sessionStorage.setItem(
       storageKey,
       JSON.stringify(completed)
     );
+
   }
 
   updateProgress();
 
-  document.getElementById("lessonProgressBar").style.width = "100%";
-  document.getElementById("lessonPercentage").textContent = "100%";
+  document.getElementById("lessonProgressBar")
+    .style.width = "100%";
+
+  document.getElementById("lessonPercentage")
+    .textContent = "100%";
 
   alert(
     currentLanguage === "fil"
@@ -342,7 +366,9 @@ function completeModule() {
   );
 
   returnToDashboard();
+
 }
+
 
 
 // 11. UPDATE DASHBOARD PROGRESS
@@ -2378,4 +2404,265 @@ function updateLearningLabels() {
   }
 
 }
+
+
+// ======================================
+// MEDUCATE 2.0 - REVISION 05
+// PRIVACY AND DATA MANAGEMENT
+// ======================================
+
+const privacyDialog =
+  document.getElementById("privacyDialog");
+
+let privacyLanguage = "en";
+
+
+// 1. OPEN PRIVACY INFORMATION
+
+function openPrivacyDialog() {
+
+  privacyLanguage = currentLanguage;
+
+  updatePrivacyLanguage();
+
+  if (!privacyDialog.open) {
+    privacyDialog.showModal();
+  }
+
+}
+
+
+// 2. CLOSE PRIVACY INFORMATION
+
+function closePrivacyDialog() {
+
+  if (privacyDialog.open) {
+    privacyDialog.close();
+  }
+
+}
+
+
+// 3. CLEAR MEDUCATE LEARNING PROGRESS
+
+function clearMeducateProgress() {
+
+  const message = privacyLanguage === "fil"
+    ? "Sigurado ka bang nais mong burahin ang iyong learning progress? Hindi na ito maibabalik."
+    : "Are you sure you want to clear your learning progress? This cannot be undone.";
+
+  const confirmed = window.confirm(message);
+
+  if (!confirmed) return;
+
+  try {
+
+    // Remove current session progress.
+    sessionStorage.removeItem(storageKey);
+
+    // Remove any remaining legacy progress.
+    localStorage.removeItem(storageKey);
+
+  } catch (error) {
+
+    alert(
+      privacyLanguage === "fil"
+        ? "Hindi makumpirmang nabura ang progress. Pakisubukan muli."
+        : "Unable to confirm that progress was cleared. Please try again."
+    );
+
+    return;
+
+  }
+
+  // Reload the website to reset temporary variables.
+  window.location.reload();
+
+}
+
+
+// 4. TRANSLATE PRIVACY INFORMATION
+
+function updatePrivacyLanguage() {
+
+  const isFilipino = privacyLanguage === "fil";
+
+  const labels = {
+
+    privacyTitle: [
+      "Privacy & Safety",
+      "Privacy at Kaligtasan"
+    ],
+
+    privacySubtitle: [
+      "Your learning experience, your privacy.",
+      "Ang iyong pag-aaral, ang iyong privacy."
+    ],
+
+    privacyIntroduction: [
+      "Meducate is an educational prototype developed for adults with hypertension in Barangay CAA, Las Piñas City.",
+      "Ang Meducate ay isang halimbawang website na pang-edukasyon para sa mga adult na may altapresyon sa Barangay CAA, Las Piñas City."
+    ],
+
+    privacyAnonymousTitle: [
+      "Anonymous Learning",
+      "Pag-aaral Nang Hindi Nagbibigay ng Personal na Impormasyon"
+    ],
+
+    privacyAnonymousText: [
+      "Meducate does not require account registration, names, contact numbers, personal addresses, or medical records.",
+      "Hindi kailangan ng account, pangalan, contact number, personal na address, o medical record upang magamit ang Meducate."
+    ],
+
+    privacyStorageTitle: [
+      "Temporary Progress Storage",
+      "Pansamantalang pag save ng Progress"
+    ],
+
+    privacyStorageText: [
+      "Completed learning topics are temporarily stored in your browser using session storage. Progress normally expires when the tab session ends. Some browsers may restore previous sessions.",
+      "Pansamantalang sine-save sa browser ang mga natapos na aralin. Karaniwang nawawala ito kapag natapos ang browser tab session, ngunit maaaring maibalik ng ilang browser ang dating session."
+    ],
+
+    privacyDatabaseTitle: [
+      "No Meducate Database",
+      "Walang Meducate Database"
+    ],
+
+    privacyDatabaseText: [
+      "Learning progress and activity answers are not submitted to a Meducate database. Challenge and simulator answers are kept temporarily during the activity.",
+      "Hindi ipinapadala sa database ng Meducate ang learning progress at mga sagot. Pansamantala lamang na ginagamit ang mga sagot habang ginagawa ang aktibidad."
+    ],
+
+    privacyExternalTitle: [
+      "External Websites",
+      "Mga Panlabas na Website"
+    ],
+
+    privacyExternalText: [
+      "Meducate contains links to external health resources. These websites and our hosting provider may process technical information according to their own privacy policies.",
+      "May mga link ang Meducate patungo sa ibang health website. Maaaring gumamit ang mga website na ito at ang hosting provider ng teknikal na impormasyon ayon sa kani-kanilang privacy policy."
+    ],
+
+    privacySafetyTitle: [
+      "Educational Safety",
+      "Kaligtasan sa Pag-aaral"
+    ],
+
+    privacySafetyText: [
+      "Meducate provides general health education. It does not diagnose medical conditions, prescribe medication, or replace professional medical advice.",
+      "Ang Meducate ay nagbibigay ng pangkalahatang kaalaman tungkol sa kalusugan. Hindi ito nagbibigay ng diagnosis, nagrereseta ng gamot, o pumapalit sa payo ng doktor."
+    ],
+
+    privacyEmergencyText: [
+      "For medical emergencies, seek immediate professional medical assistance. Do not delay treatment while using this website.",
+      "Kung may emergency, humingi agad ng tulong medikal. Huwag ipagpaliban ang pagpapagamot dahil sa paggamit ng website."
+    ],
+
+    privacyManageTitle: [
+      "Manage Your Learning Data",
+      "Pamahalaan ang Iyong Learning Data"
+    ],
+
+    privacyManageText: [
+      "You may clear your saved learning progress and current learning activities at any time.",
+      "Maaari mong burahin anumang oras ang iyong na-save na progress at kasalukuyang learning activities."
+    ],
+
+    clearProgressButton: [
+      "Clear Learning Progress",
+      "Burahin ang Learning Progress"
+    ],
+
+    privacyResetNotice: [
+      "Resetting progress will reload the website and cannot be undone.",
+      "Magre-reload ang website kapag binura ang progress. Hindi na ito maibabalik."
+    ],
+
+    privacyDoneButton: [
+      "Done",
+      "Tapos Na"
+    ]
+
+  };
+
+  Object.entries(labels).forEach(([id, text]) => {
+
+    document.getElementById(id).textContent =
+      isFilipino ? text[1] : text[0];
+
+  });
+
+  const englishButton =
+    document.getElementById("privacyEnglish");
+
+  const filipinoButton =
+    document.getElementById("privacyFilipino");
+
+  englishButton.classList.toggle(
+    "active",
+    !isFilipino
+  );
+
+  filipinoButton.classList.toggle(
+    "active",
+    isFilipino
+  );
+
+  englishButton.setAttribute(
+    "aria-pressed",
+    !isFilipino
+  );
+
+  filipinoButton.setAttribute(
+    "aria-pressed",
+    isFilipino
+  );
+
+  privacyDialog.lang = privacyLanguage;
+
+  document.getElementById("closePrivacyButton")
+    .setAttribute(
+      "aria-label",
+      isFilipino
+        ? "Isara ang privacy information"
+        : "Close privacy information"
+    );
+
+}
+
+
+
+  // 5. CONNECT PRIVACY BUTTONS
+
+  document.getElementById("openPrivacyButton")
+    ?.addEventListener("click", openPrivacyDialog);
+
+  document.getElementById("footerPrivacyButton")
+    ?.addEventListener("click", openPrivacyDialog);
+
+  document.getElementById("closePrivacyButton")
+    .addEventListener("click", closePrivacyDialog);
+
+  document.getElementById("privacyDoneButton")
+    ?.addEventListener("click", closePrivacyDialog);
+
+  document.getElementById("clearProgressButton")
+    ?.addEventListener("click", clearMeducateProgress);
+
+  document.getElementById("privacyEnglish")
+    ?.addEventListener("click", () => {
+
+      privacyLanguage = "en";
+      updatePrivacyLanguage();
+
+    });
+
+  document.getElementById("privacyFilipino")
+    ?.addEventListener("click", () => {
+
+      privacyLanguage = "fil";
+      updatePrivacyLanguage();
+
+    });
 
