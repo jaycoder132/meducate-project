@@ -1389,391 +1389,17 @@ document.getElementById("backFromChallenge")
 
 
 // ======================================
-// PART 04 - HEALTH DECISION SIMULATOR
+// MEDUCATE 2.0 - REVISION 04
+// BRANCHING SIMULATOR ENGINE
 // ======================================
 
-// 1. OUR FICTIONAL PATIENT SCENARIOS
-
-const simulatorCases = {
-
-  hypertension: {
-    title: "Hypertension",
-    steps: [
-      {
-        title: "An Unexpected Blood Pressure Reading",
-        situation:
-          "Maria, age 52, checks her blood pressure at home. " +
-          "Her reading is 150/95 mmHg. She feels well and " +
-          "has no symptoms. This is her first elevated reading.",
-        choices: [
-          {
-            text: "Ignore the reading because she feels fine.",
-            safe: false,
-            feedback:
-              "High blood pressure often has no symptoms. " +
-              "An elevated reading should not be ignored."
-          },
-          {
-            text: "Rest quietly, check her measurement technique, and repeat the reading.",
-            safe: true,
-            feedback:
-              "Correct. Resting quietly and repeating the " +
-              "measurement using proper technique is a sensible " +
-              "first step. A single reading does not establish a diagnosis."
-          },
-          {
-            text: "Take an extra blood pressure tablet immediately.",
-            safe: false,
-            feedback:
-              "Taking extra medication without instructions " +
-              "can be dangerous."
-          }
-        ]
-      },
-      {
-        title: "The Reading Remains Elevated",
-        situation:
-          "Maria repeats the measurement correctly. Her " +
-          "blood pressure remains around 150/95 mmHg. " +
-          "She still has no symptoms.",
-        choices: [
-          {
-            text: "Arrange a healthcare consultation and keep a record of the readings.",
-            safe: true,
-            feedback:
-              "Correct. Repeated elevated readings warrant " +
-              "medical evaluation. Recording readings can help " +
-              "the healthcare professional assess her blood pressure."
-          },
-          {
-            text: "Stop checking because she feels normal.",
-            safe: false,
-            feedback:
-              "Hypertension may remain unnoticed without " +
-              "regular monitoring."
-          },
-          {
-            text: "Borrow a friend's blood pressure medicine.",
-            safe: false,
-            feedback:
-              "Medicines should never be borrowed or shared."
-          }
-        ]
-      },
-      {
-        title: "Developing a Healthy Routine",
-        situation:
-          "After a consultation, Maria receives an individualized " +
-          "blood pressure management plan. She wants to " +
-          "support her treatment at home.",
-        choices: [
-          {
-            text: "Stop treatment whenever her readings improve.",
-            safe: false,
-            feedback:
-              "Treatment should not be stopped without " +
-              "professional advice."
-          },
-          {
-            text: "Use an advertised miracle supplement instead.",
-            safe: false,
-            feedback:
-              "Unverified products should not replace " +
-              "recommended treatment."
-          },
-          {
-            text: "Follow her care plan, monitor blood pressure, and maintain healthy habits.",
-            safe: true,
-            feedback:
-              "Correct. Following the agreed care plan and " +
-              "healthy lifestyle practices supports blood pressure management."
-          }
-        ]
-      }
-    ]
-  },
-
-  diabetes: {
-    title: "Diabetes Mellitus",
-    steps: [
-      {
-        title: "Recognizing Possible Low Blood Sugar",
-        situation:
-          "Daniel, age 45, has diabetes and uses insulin. " +
-          "He is awake, able to swallow, and suddenly feels " +
-          "shaky, sweaty, and hungry. His glucose meter is nearby.",
-        choices: [
-          {
-            text: "Ignore the symptoms and continue working.",
-            safe: false,
-            feedback:
-              "These symptoms may indicate hypoglycemia " +
-              "and should be assessed promptly."
-          },
-          {
-            text: "Check his blood glucose immediately.",
-            safe: true,
-            feedback:
-              "Correct. When available, checking glucose " +
-              "helps confirm suspected hypoglycemia. " +
-              "Treatment should not be delayed if testing is unavailable."
-          },
-          {
-            text: "Take extra insulin.",
-            safe: false,
-            feedback:
-              "Extra insulin could make low blood sugar worse."
-          }
-        ]
-      },
-      {
-        title: "A Low Glucose Reading",
-        situation:
-          "Daniel's glucose reading is 62 mg/dL. " +
-          "He is still awake and can safely swallow.",
-        choices: [
-          {
-            text: "Consume 15 grams of fast-acting carbohydrate and recheck glucose after 15 minutes.",
-            safe: true,
-            feedback:
-              "Correct. For many conscious adults, the 15-15 " +
-              "approach is used for glucose below 70 mg/dL. " +
-              "Repeat treatment if still low and follow the " +
-              "individualized diabetes plan."
-          },
-          {
-            text: "Take another dose of insulin.",
-            safe: false,
-            feedback:
-              "Insulin lowers glucose and may worsen hypoglycemia."
-          },
-          {
-            text: "Go to sleep without treating the low glucose.",
-            safe: false,
-            feedback:
-              "Untreated hypoglycemia can become dangerous."
-          }
-        ]
-      },
-      {
-        title: "Preventing Another Episode",
-        situation:
-          "Daniel's glucose improves and he feels better. " +
-          "He wants to reduce the chance of another episode.",
-        choices: [
-          {
-            text: "Stop all diabetes medicines permanently.",
-            safe: false,
-            feedback:
-              "Medication changes require professional guidance."
-          },
-          {
-            text: "Review the episode, meals, activity, and medicines with his diabetes care team.",
-            safe: true,
-            feedback:
-              "Correct. Reviewing possible causes with the " +
-              "healthcare team can help prevent future episodes."
-          },
-          {
-            text: "Ignore future symptoms if they feel similar.",
-            safe: false,
-            feedback:
-              "Repeated symptoms should be assessed and treated promptly."
-          }
-        ]
-      }
-    ]
-  },
-
-  medication: {
-    title: "Medication Safety",
-    steps: [
-      {
-        title: "An Unclear Prescription Label",
-        situation:
-          "Anna receives a new prescription medicine. " +
-          "She cannot clearly understand the dosing instructions.",
-        choices: [
-          {
-            text: "Guess the dose based on previous medicines.",
-            safe: false,
-            feedback:
-              "Guessing medication doses can cause errors."
-          },
-          {
-            text: "Ask the pharmacist to explain the instructions.",
-            safe: true,
-            feedback:
-              "Correct. Pharmacists can clarify medication " +
-              "instructions before the medicine is taken."
-          },
-          {
-            text: "Ask a friend to choose the dose.",
-            safe: false,
-            feedback:
-              "A friend's advice is not a substitute for " +
-              "professional medication instructions."
-          }
-        ]
-      },
-      {
-        title: "A Possible Medicine Interaction",
-        situation:
-          "Anna also wants to take an herbal supplement " +
-          "that she discovered online.",
-        choices: [
-          {
-            text: "Take it because natural products are always safe.",
-            safe: false,
-            feedback:
-              "Natural products can cause adverse effects " +
-              "and medicine interactions."
-          },
-          {
-            text: "Stop her prescribed medicine and use the supplement.",
-            safe: false,
-            feedback:
-              "Unverified supplements should not replace " +
-              "prescribed treatment."
-          },
-          {
-            text: "Ask her pharmacist or prescriber about possible interactions.",
-            safe: true,
-            feedback:
-              "Correct. A healthcare professional can " +
-              "review possible interactions."
-          }
-        ]
-      },
-      {
-        title: "Remembering Medication Instructions",
-        situation:
-          "Anna wants to avoid forgetting her medicine instructions.",
-        choices: [
-          {
-            text: "Create a medication schedule based on her prescription.",
-            safe: true,
-            feedback:
-              "Correct. A medication schedule can help " +
-              "support adherence when it follows the prescription."
-          },
-          {
-            text: "Take several doses together whenever she remembers.",
-            safe: false,
-            feedback:
-              "Taking multiple doses together can be harmful. " +
-              "Missed-dose instructions depend on the medicine."
-          },
-          {
-            text: "Share her medicine with relatives who have similar symptoms.",
-            safe: false,
-            feedback:
-              "Prescription medicines should not be shared."
-          }
-        ]
-      }
-    ]
-  },
-
-  literacy: {
-    title: "Digital Health Literacy",
-    steps: [
-      {
-        title: "A Viral Medical Claim",
-        situation:
-          "Paolo sees a social media advertisement claiming " +
-          "that a herbal drink can completely cure diabetes.",
-        choices: [
-          {
-            text: "Buy the product immediately.",
-            safe: false,
-            feedback:
-              "Unverified medical claims can be misleading " +
-              "and potentially harmful."
-          },
-          {
-            text: "Verify the claim using reliable medical sources.",
-            safe: true,
-            feedback:
-              "Correct. Checking trustworthy sources " +
-              "helps identify misleading health claims."
-          },
-          {
-            text: "Share the advertisement without checking it.",
-            safe: false,
-            feedback:
-              "Sharing unverified claims can spread misinformation."
-          }
-        ]
-      },
-      {
-        title: "Evaluating the Website",
-        situation:
-          "The advertisement links to a website with " +
-          "testimonials but no clear author or scientific references.",
-        choices: [
-          {
-            text: "Trust the website because it looks professional.",
-            safe: false,
-            feedback:
-              "Professional design does not guarantee accuracy."
-          },
-          {
-            text: "Believe the testimonials as scientific proof.",
-            safe: false,
-            feedback:
-              "Testimonials alone do not establish medical effectiveness."
-          },
-          {
-            text: "Check authorship, supporting evidence, and source credibility.",
-            safe: true,
-            feedback:
-              "Correct. These checks help evaluate " +
-              "online health information."
-          }
-        ]
-      },
-      {
-        title: "Making an Informed Decision",
-        situation:
-          "Paolo discovers that the product's claims " +
-          "are not supported by reliable evidence.",
-        choices: [
-          {
-            text: "Avoid sharing the claim and consult a healthcare professional about treatment.",
-            safe: true,
-            feedback:
-              "Correct. Verified information and professional " +
-              "guidance support safer decisions."
-          },
-          {
-            text: "Share the claim anyway because it is popular.",
-            safe: false,
-            feedback:
-              "Popularity does not establish medical accuracy."
-          },
-          {
-            text: "Replace prescribed treatment with the product.",
-            safe: false,
-            feedback:
-              "Unverified products should not replace " +
-              "evidence-based treatment."
-          }
-        ]
-      }
-    ]
-  }
-};
-
-
-// 2. SIMULATOR GAME VARIABLES
-
+let simLanguage = "en";
 let simCurrentTopic = null;
-let simCurrentStep = 0;
+let simCurrentNode = "start";
 let simPoints = 0;
 let simAnswered = false;
-
-// 3. FIND THE HTML ELEMENTS
+let simSelected = null;
+let simHistory = [];
 
 const simSection = document.getElementById("simulatorSection");
 const simHome = document.getElementById("simHome");
@@ -1782,214 +1408,727 @@ const simResults = document.getElementById("simResults");
 const simChoices = document.getElementById("simChoices");
 const simNext = document.getElementById("simNext");
 
-// 4. SHOW THE SIMULATOR HOME
+
+// 1. TRANSLATION HELPERS
+
+function simTranslate(en, fil) {
+  return simLanguage === "fil" ? fil : en;
+}
+
+function simRead(value) {
+  return value[simLanguage];
+}
+
+function simSet(id, value) {
+  document.getElementById(id).textContent = value;
+}
+
+
+// 2. TRANSLATE INTERFACE LABELS
+
+function updateSimulatorLabels() {
+
+  const labels = {
+
+    simBack: [
+      "← Back to Dashboard",
+      "← Bumalik sa Dashboard"
+    ],
+
+    simHeading: [
+      "Real Life Health Decision Simulator",
+      "Pagsasanay sa mga Desisyong Pangkalusugan"
+    ],
+
+    simDescription: [
+      "Practice making informed health decisions through fictional patient scenarios.",
+      "Magsanay sa paggawa ng wastong desisyong pangkalusugan gamit ang mga halimbawang sitwasyon."
+    ],
+
+    simWelcome: [
+      "Every Decision Matters",
+      "Mahalaga ang Bawat Desisyon"
+    ],
+
+    simIntro: [
+      "Explore realistic situations and discover how your decisions influence what happens next.",
+      "Suriin ang mga sitwasyon at alamin kung paano nakaaapekto ang iyong desisyon sa susunod na pangyayari."
+    ],
+
+    simNotice: [
+      "All patient profiles and situations are fictional and created for educational purposes.",
+      "Ang lahat ng pasyente at sitwasyon ay gawa-gawa para sa layuning pang-edukasyon."
+    ],
+
+    simChooseHeading: [
+      "Choose a Patient Scenario",
+      "Pumili ng Sitwasyon"
+    ],
+
+    simCurrentLabel: [
+      "CURRENT SCENARIO",
+      "KASALUKUYANG SITWASYON"
+    ],
+
+    simFictionalLabel: [
+      "Fictional patient",
+      "Halimbawang pasyente"
+    ],
+
+    simSituationLabel: [
+      "CURRENT SITUATION",
+      "KASALUKUYANG PANGYAYARI"
+    ],
+
+    simDecisionLabel: [
+      "YOUR DECISION",
+      "IYONG DESISYON"
+    ],
+
+    simQuestion: [
+      "What would you do?",
+      "Ano ang iyong gagawin?"
+    ],
+
+    simInstruction: [
+      "Read the situation carefully and select the most appropriate action.",
+      "Basahing mabuti ang sitwasyon at piliin ang pinakaangkop na gagawin."
+    ],
+
+    simConsequenceLabel: [
+      "What Happens Next?",
+      "Ano ang Susunod na Mangyayari?"
+    ],
+
+    simLessonLabel: [
+      "Key Learning Point",
+      "Mahalagang Aral"
+    ],
+
+    simSourceLabel: [
+      "Credible Reference",
+      "Mapagkakatiwalaang Sanggunian"
+    ],
+
+    simResultTitle: [
+      "Scenario Completed!",
+      "Natapos Mo ang Sitwasyon!"
+    ],
+
+    simResultDescription: [
+      "You have completed your health decision journey.",
+      "Natapos mo ang pagsasanay sa paggawa ng desisyong pangkalusugan."
+    ],
+
+    simCorrectLabel: [
+      "Appropriate Decisions",
+      "Mga Wastong Desisyon"
+    ],
+
+    simReviewLabel: [
+      "Decisions to Review",
+      "Mga Desisyong Dapat Balikan"
+    ],
+
+    simReplay: [
+      "Try Again ↻",
+      "Subukan Muli ↻"
+    ],
+
+    simChoose: [
+      "Choose Another Scenario",
+      "Pumili ng Ibang Sitwasyon"
+    ]
+
+  };
+
+  Object.entries(labels).forEach(([id, text]) => {
+    simSet(id, simTranslate(text[0], text[1]));
+  });
+
+  ["simEnglish", "simFilipino"].forEach(id => {
+
+    const button = document.getElementById(id);
+
+    const active = id === "simEnglish"
+      ? simLanguage === "en"
+      : simLanguage === "fil";
+
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
+
+  });
+
+  simSection.lang = simLanguage;
+
+}
+
+
+// 3. CREATE SCENARIO SELECTION CARDS
+
+function renderSimulatorHome() {
+
+  const grid = document.getElementById("simTopicGrid");
+
+  grid.innerHTML = "";
+
+  Object.entries(simulatorCases).forEach(([id, scenario]) => {
+
+    const button = document.createElement("button");
+
+    button.className = "sim-topic-card";
+    button.type = "button";
+
+    const image = document.createElement("img");
+
+    image.src = scenario.image;
+    image.alt = "";
+    image.className = "sim-topic-photo";
+
+    image.onerror = () => {
+      image.hidden = true;
+    };
+
+    const body = document.createElement("div");
+    body.className = "sim-topic-body";
+
+    const title = document.createElement("strong");
+    title.textContent = simRead(scenario.title);
+
+    const patient = document.createElement("small");
+
+    patient.textContent = simTranslate(
+      `${scenario.name}, ${scenario.age} years old`,
+      `${scenario.name}, ${scenario.age} taong gulang`
+    );
+
+    const description = document.createElement("p");
+    description.textContent = simRead(scenario.description);
+
+    const start = document.createElement("span");
+
+    start.className = "sim-start-label";
+
+    start.textContent = simTranslate(
+      "Start Scenario →",
+      "Simulan ang Sitwasyon →"
+    );
+
+    body.append(title, patient, description, start);
+
+    button.append(image, body);
+
+    button.addEventListener("click", () => {
+      startSimulation(id);
+    });
+
+    grid.appendChild(button);
+
+  });
+
+}
+
+
+// 4. OPEN SIMULATOR HOME
 
 function openSimulator() {
-  // Hide the other features
-  document.getElementById("communityInfo").hidden = true;
+
   document.getElementById("courses").hidden = true;
+  document.getElementById("communityInfo").hidden = true;
+
   document.querySelector(".stats-grid").hidden = true;
   document.querySelector(".welcome-banner").hidden = true;
+
   lessonPanel.hidden = true;
   mythFactSection.hidden = true;
 
-  // Show the simulator
   simSection.hidden = false;
   simHome.hidden = false;
   simGame.hidden = true;
   simResults.hidden = true;
 
-  simSection.scrollIntoView({ behavior: "smooth" });
+  simLanguage = currentLanguage;
+
+  updateSimulatorLabels();
+  renderSimulatorHome();
+
+  simSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
 }
 
-// 5. START A SCENARIO
+
+// 5. START A NEW SCENARIO
 
 function startSimulation(topicId) {
+
   if (!simulatorCases[topicId]) return;
 
   simCurrentTopic = topicId;
-  simCurrentStep = 0;
+  simCurrentNode = "start";
+
   simPoints = 0;
+  simHistory = [];
+  simAnswered = false;
+  simSelected = null;
 
   simHome.hidden = true;
   simGame.hidden = false;
   simResults.hidden = true;
 
-  document.getElementById("simTopicName").textContent =
-    simulatorCases[topicId].title;
+  renderSimulation();
 
-  showSimulationStep();
+  simSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
 }
 
-// 6. DISPLAY THE CURRENT DECISION
 
-function showSimulationStep() {
+// 6. DISPLAY THE CURRENT SITUATION
+
+function renderSimulation() {
+
   const scenario = simulatorCases[simCurrentTopic];
-  const step = scenario.steps[simCurrentStep];
-  const total = scenario.steps.length;
 
-  simAnswered = false;
+  const node = scenario.nodes[simCurrentNode];
 
-  document.getElementById("simCaseTitle").textContent =
-    step.title;
+  simSet("simTopicName", simRead(scenario.title));
 
-  document.getElementById("simSituation").textContent =
-    step.situation;
+  simSet("simPatientName", simTranslate(
+    `${scenario.name}, ${scenario.age} years old`,
+    `${scenario.name}, ${scenario.age} taong gulang`
+  ));
 
-  document.getElementById("simStepLabel").textContent =
-    `Decision ${simCurrentStep + 1} of ${total}`;
+  simSet("simPatientAvatar", scenario.name.charAt(0));
 
-  document.getElementById("simScore").textContent =
-    `${simPoints} / ${total * 10} points`;
+  simSet("simCaseTitle", simRead(node.title));
+  simSet("simSituation", simRead(node.situation));
 
-  const percent = Math.round(
-    (simCurrentStep / total) * 100
+  simSet("simScore", simTranslate(
+    `${simPoints} / 30 points`,
+    `${simPoints} / 30 puntos`
+  ));
+
+  const decisionNumber = Math.min(
+    3,
+    simHistory.length + (simAnswered ? 0 : 1)
   );
 
-  document.getElementById("simPercent").textContent =
-    `${percent}%`;
+  simSet("simStepLabel", simTranslate(
+    `Decision ${decisionNumber} of 3`,
+    `Desisyon ${decisionNumber} sa 3`
+  ));
 
-  document.getElementById("simProgressFill").style.width =
-    `${percent}%`;
+  const percent = Math.round(
+    simHistory.length / 3 * 100
+  );
 
-  // Remove the previous answer buttons
+  simSet("simPercent", percent + "%");
+
+  document.getElementById("simProgressFill")
+    .style.width = percent + "%";
+
+
+  // Display the illustrative photograph.
+
+  const image = document.getElementById("simPatientImage");
+
+  image.hidden = false;
+
+  image.onerror = () => {
+    image.hidden = true;
+  };
+
+  image.src = scenario.image;
+
+
+  // Create decision buttons.
+
   simChoices.innerHTML = "";
 
-  // Create the new answer buttons
-  step.choices.forEach((choice, index) => {
+  node.choices.forEach((choice, index) => {
+
     const button = document.createElement("button");
 
+    button.type = "button";
     button.className = "sim-choice";
-    button.textContent =
-      `${String.fromCharCode(65 + index)}. ${choice.text}`;
+    button.disabled = simAnswered;
+
+    const letter = document.createElement("span");
+
+    letter.className = "sim-choice-letter";
+    letter.textContent = String.fromCharCode(65 + index);
+
+    const text = document.createElement("span");
+    text.textContent = simRead(choice.text);
+
+    button.append(letter, text);
+
+    if (simAnswered && simSelected === index) {
+
+      button.classList.add(
+        choice.safe ? "safe-choice" : "unsafe-choice"
+      );
+
+    }
+
+    if (simAnswered && choice.safe) {
+      button.classList.add("safe-choice");
+    }
 
     button.addEventListener("click", () => {
       selectSimulationChoice(index);
     });
 
     simChoices.appendChild(button);
+
   });
 
-  document.getElementById("simFeedback").hidden = true;
-  simNext.hidden = true;
+  document.getElementById("simFeedback").hidden =
+    !simAnswered;
 
-  simNext.textContent =
-    simCurrentStep === total - 1
-      ? "View Results →"
-      : "Continue →";
+  simNext.hidden = !simAnswered;
+
+  if (simAnswered) {
+    showSimulatorFeedback();
+  }
+
 }
 
-// 7. CHECK THE SELECTED DECISION
 
-function selectSimulationChoice(choiceIndex) {
+// 7. PROCESS THE USER'S DECISION
+
+function selectSimulationChoice(index) {
+
   if (simAnswered) return;
 
+  const scenario = simulatorCases[simCurrentTopic];
+
+  const node = scenario.nodes[simCurrentNode];
+
+  const choice = node.choices[index];
+
+  if (!choice) return;
+
   simAnswered = true;
-
-  const step =
-    simulatorCases[simCurrentTopic].steps[simCurrentStep];
-
-  const choice = step.choices[choiceIndex];
+  simSelected = index;
 
   if (choice.safe) {
     simPoints += 10;
   }
 
-  // Highlight the selected answer
-  const buttons = simChoices.querySelectorAll(".sim-choice");
-
-  buttons.forEach((button, index) => {
-    button.disabled = true;
-
-    if (index === choiceIndex) {
-      button.classList.add("selected");
-    }
+  simHistory.push({
+    nodeId: simCurrentNode,
+    choiceIndex: index,
+    safe: choice.safe
   });
 
-  // Display feedback
+  renderSimulation();
+
+  document.getElementById("simFeedback")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+
+}
+
+
+// 8. DISPLAY EDUCATIONAL FEEDBACK
+
+function showSimulatorFeedback() {
+
+  const scenario = simulatorCases[simCurrentTopic];
+
+  const node = scenario.nodes[simCurrentNode];
+
+  const choice = node.choices[simSelected];
+
   const feedback = document.getElementById("simFeedback");
 
   feedback.hidden = false;
+
   feedback.className = choice.safe
     ? "sim-feedback safe"
     : "sim-feedback unsafe";
 
-  document.getElementById("simFeedbackTitle").textContent =
-    choice.safe
-      ? "Good Decision! +10 Points"
-      : "Let's Review This Decision";
+  simSet("simFeedbackTitle", choice.safe
+    ? simTranslate(
+        "Appropriate Decision! +10 Points",
+        "Wastong Desisyon! +10 Puntos"
+      )
+    : simTranslate(
+        "Let's Review This Decision",
+        "Balikan Natin ang Desisyong Ito"
+      )
+  );
 
-  document.getElementById("simFeedbackText").textContent =
-    choice.feedback;
+  simSet("simFeedbackText", simRead(choice.feedback));
 
-  document.getElementById("simScore").textContent =
-    `${simPoints} / 30 points`;
+  simSet("simLearningPoint", simRead(node.lesson));
 
-  simNext.hidden = false;
+
+  // Explain the next branch.
+
+  if (choice.next === "end") {
+
+    simSet("simConsequence", simTranslate(
+      "Your scenario is complete. Review your decisions in the learning summary.",
+      "Natapos na ang sitwasyon. Balikan ang iyong mga desisyon sa buod ng aralin."
+    ));
+
+  } else {
+
+    const nextNode = scenario.nodes[choice.next];
+
+    simSet("simConsequence", simTranslate(
+      "Your next learning situation: ",
+      "Ang susunod mong sitwasyon: "
+    ) + simRead(nextNode.title));
+
+  }
+
+
+  // Display the supporting reference.
+
+  const source = simulatorSources[node.source];
+
+  const sourceLink = document.getElementById("simSourceLink");
+
+  sourceLink.href = source.url;
+  sourceLink.textContent = source.name + " ↗";
+
+
+  simNext.textContent = choice.next === "end"
+    ? simTranslate(
+        "View Results →",
+        "Tingnan ang Resulta →"
+      )
+    : simTranslate(
+        "Continue Scenario →",
+        "Magpatuloy →"
+      );
+
 }
 
-// 8. CONTINUE TO THE NEXT DECISION
+
+// 9. FOLLOW THE SELECTED BRANCH
 
 function nextSimulationStep() {
+
   if (!simAnswered) return;
 
-  const total =
-    simulatorCases[simCurrentTopic].steps.length;
+  const scenario = simulatorCases[simCurrentTopic];
 
-  if (simCurrentStep < total - 1) {
-    simCurrentStep++;
-    showSimulationStep();
-  } else {
+  const node = scenario.nodes[simCurrentNode];
+
+  const choice = node.choices[simSelected];
+
+  if (choice.next === "end") {
+
     showSimulationResults();
+
+    return;
+
   }
+
+  // This is the actual branching logic.
+
+  simCurrentNode = choice.next;
+
+  simAnswered = false;
+  simSelected = null;
+
+  renderSimulation();
+
+  simGame.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
 }
 
-// 9. DISPLAY THE RESULTS
+
+// 10. SHOW THE FINAL RESULTS
 
 function showSimulationResults() {
+
   simGame.hidden = true;
   simResults.hidden = false;
 
-  const total =
-    simulatorCases[simCurrentTopic].steps.length;
+  const correct = simHistory.filter(item => item.safe).length;
 
-  const maximum = total * 10;
+  const incorrect = simHistory.length - correct;
+
   const percentage = Math.round(
-    (simPoints / maximum) * 100
+    simPoints / 30 * 100
   );
 
-  document.getElementById("simFinalScore").textContent =
-    `${simPoints} / ${maximum} (${percentage}%)`;
+  simSet(
+    "simFinalScore",
+    `${simPoints} / 30 (${percentage}%)`
+  );
+
+  simSet("simCorrectCount", correct);
+  simSet("simReviewCount", incorrect);
 
   let message;
 
   if (percentage === 100) {
-    message =
-      "Excellent! You selected the preferred response in every situation.";
+
+    message = simTranslate(
+      "Excellent! You selected appropriate decisions throughout the scenario.",
+      "Mahusay! Wasto ang lahat ng iyong desisyon."
+    );
+
   } else if (percentage >= 60) {
-    message =
-      "Good effort! Review the feedback to strengthen your decisions.";
+
+    message = simTranslate(
+      "Good effort! Review your decisions to strengthen your health knowledge.",
+      "Magaling! Balikan ang iyong mga desisyon upang mapalawak ang kaalaman."
+    );
+
   } else {
-    message =
-      "Keep learning! Review the health lessons and try again.";
+
+    message = simTranslate(
+      "Keep learning and try another decision path.",
+      "Patuloy na matuto at subukan ang ibang landas ng desisyon."
+    );
+
   }
 
-  document.getElementById("simResultMessage").textContent =
-    message;
+  simSet("simResultMessage", message);
 
-  document.getElementById("simProgressFill").style.width =
-    "100%";
+  renderSimulationReview();
 
-  simResults.scrollIntoView({ behavior: "smooth" });
+  simResults.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
 }
 
-// 10. CONNECT THE BUTTONS
 
-document.querySelectorAll(".sim-topic-card").forEach(button => {
-  button.addEventListener("click", () => {
-    startSimulation(button.dataset.scenario);
+// 11. CREATE PERSONALIZED DECISION REVIEW
+
+function renderSimulationReview() {
+
+  const scenario = simulatorCases[simCurrentTopic];
+
+  const review = document.getElementById("simDecisionReview");
+
+  review.innerHTML = "";
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = simTranslate(
+    "Your Decision Review",
+    "Balikan ang Iyong mga Desisyon"
+  );
+
+  review.appendChild(heading);
+
+  simHistory.forEach((item, index) => {
+
+    const node = scenario.nodes[item.nodeId];
+
+    const choice = node.choices[item.choiceIndex];
+
+    const card = document.createElement("div");
+
+    card.className = item.safe
+      ? "sim-review-card safe-review"
+      : "sim-review-card unsafe-review";
+
+    const title = document.createElement("h4");
+
+    title.textContent =
+      `${index + 1}. ${simRead(node.title)}`;
+
+    const selected = document.createElement("p");
+
+    selected.textContent = simTranslate(
+      "Your decision: ",
+      "Iyong desisyon: "
+    ) + simRead(choice.text);
+
+    const explanation = document.createElement("p");
+
+    explanation.textContent = simRead(choice.feedback);
+
+    const lesson = document.createElement("p");
+
+    lesson.textContent = simTranslate(
+      "Key learning point: ",
+      "Mahalagang aral: "
+    ) + simRead(node.lesson);
+
+    card.append(title, selected, explanation, lesson);
+
+    if (!item.safe) {
+
+      const preferred = node.choices.find(c => c.safe);
+
+      const correction = document.createElement("p");
+
+      correction.className = "sim-review-correction";
+
+      correction.textContent = simTranslate(
+        "Preferred decision: ",
+        "Mas wastong desisyon: "
+      ) + simRead(preferred.text);
+
+      card.appendChild(correction);
+
+    }
+
+    review.appendChild(card);
+
   });
-});
+
+}
+
+
+// 12. CHANGE LANGUAGE WITHOUT RESETTING
+
+function changeSimulatorLanguage(language) {
+
+  if (language !== "en" && language !== "fil") return;
+
+  simLanguage = language;
+
+  updateSimulatorLabels();
+
+  if (!simHome.hidden) {
+    renderSimulatorHome();
+  }
+
+  if (!simGame.hidden) {
+    renderSimulation();
+  }
+
+  if (!simResults.hidden) {
+    showSimulationResults();
+  }
+
+}
+
+
+// 13. CONNECT BUTTONS
+
+document.getElementById("simEnglish")
+  .addEventListener("click", () => {
+    changeSimulatorLanguage("en");
+  });
+
+document.getElementById("simFilipino")
+  .addEventListener("click", () => {
+    changeSimulatorLanguage("fil");
+  });
 
 simNext.addEventListener("click", nextSimulationStep);
 
@@ -1999,12 +2138,23 @@ document.getElementById("simReplay")
   });
 
 document.getElementById("simChoose")
-  .addEventListener("click", openSimulator);
+  .addEventListener("click", () => {
+
+    simGame.hidden = true;
+    simResults.hidden = true;
+    simHome.hidden = false;
+
+    renderSimulatorHome();
+
+    simSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  });
 
 document.getElementById("simBack")
-  .addEventListener("click", () => {
-    restoreDashboard();
-  });
+  .addEventListener("click", restoreDashboard);
 
 
 // =========================================

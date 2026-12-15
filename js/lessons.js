@@ -348,34 +348,34 @@ const filipinoTopics = {
   // MODULE 01 - HYPERTENSION
 
   hypertension: {
-    title: "Pag-unawa sa Altapresyon (High Blood)",
+    title: "Pag-unawa sa Hypertension (High Blood)",
 
     description:
-      "Alamin kung ano ang altapresyon, paano ito bantayan, at paano mapangangalagaan ang iyong kalusugan.",
+      "Alamin kung ano ang hypertension, paano ito bantayan, at paano mapangangalagaan ang iyong kalusugan.",
 
     lessons: [
       {
-        title: "Ano ang Altapresyon?",
+        title: "Ano ang Hypertension?",
 
         text:
-          "Ang altapresyon, na karaniwang tinatawag na high blood, ay isang kondisyon kung saan nananatiling mataas ang presyon ng dugo. Kahit wala kang nararamdamang sintomas, maaari pa rin itong makasama sa iyong kalusugan.",
+          "Ang hypertension, na karaniwang tinatawag na high blood, ay isang kondisyon kung saan nananatiling mataas ang presyon ng dugo. Kahit wala kang nararamdamang sintomas, maaari pa rin itong makasama sa iyong kalusugan.",
 
         points: [
           "Ang systolic pressure o itaas na numero ay ang presyon ng dugo habang tumitibok ang puso.",
           "Ang diastolic pressure o ibabang numero ay ang presyon ng dugo habang nagpapahinga ang puso sa pagitan ng mga tibok.",
-          "Maaaring may altapresyon ang isang tao kahit wala siyang nararamdamang sintomas.",
+          "Maaaring may hypertension ang isang tao kahit wala siyang nararamdamang sintomas.",
           "Kapag hindi nakokontrol, maaaring mapinsala ang puso, utak, at bato."
         ],
 
         tip:
-          "Hindi sapat na basehan ang pananakit ng ulo o pagkahilo upang malaman kung mataas ang iyong presyon. Mahalagang magpasukat ng blood pressure nang tama."
+          "Hindi sapat na basehan ang pananakit ng ulo o pagkahilo upang malaman kung mataas ang iyong hypertension. Mahalagang magpasukat ng blood pressure nang tama."
       },
 
       {
         title: "Tamang Pagsukat ng Blood Pressure",
 
         text:
-          "Ang regular na pagsukat ng blood pressure ay nakatutulong upang malaman kung maayos na nakokontrol ang iyong altapresyon.",
+          "Ang regular na pagsukat ng blood pressure ay nakatutulong upang malaman kung maayos na nakokontrol ang iyong hypertension.",
 
         points: [
           "Magpahinga nang hindi bababa sa limang minuto bago magsukat.",
@@ -421,7 +421,7 @@ const filipinoTopics = {
       correct: 1,
 
       explanation:
-        "Maaaring walang sintomas ang altapresyon. Mahalagang maitala ang blood pressure at magpakonsulta upang malaman ang angkop na pangangalaga."
+        "Maaaring walang sintomas ang hypertension. Mahalagang maitala ang blood pressure at magpakonsulta upang malaman ang angkop na pangangalaga."
     }
   },
 
@@ -432,7 +432,7 @@ const filipinoTopics = {
     title: "Malusog na Pamumuhay ng Pilipino",
 
     description:
-      "Alamin ang mga simpleng pagbabago sa pagkain at pang-araw-araw na gawain na makatutulong sa pagkontrol ng altapresyon.",
+      "Alamin ang mga simpleng pagbabago sa pagkain at pang-araw-araw na gawain na makatutulong sa pagkontrol ng hypertension.",
 
     lessons: [
       {
@@ -468,7 +468,7 @@ const filipinoTopics = {
         ],
 
         tip:
-          "Maaaring gamitin ang calamansi bilang pampalasa, ngunit hindi ito kapalit ng maintenance na gamot para sa altapresyon."
+          "Maaaring gamitin ang calamansi bilang pampalasa, ngunit hindi ito kapalit ng maintenance na gamot para sa hypertension."
       },
 
       {
@@ -521,7 +521,7 @@ const filipinoTopics = {
         title: "Pag-unawa sa Iyong Maintenance na Gamot",
 
         text:
-          "Ang maintenance na gamot ay tumutulong sa pagkontrol ng mga pangmatagalang kondisyon tulad ng altapresyon. Mahalagang inumin ito ayon sa reseta at tagubilin ng iyong doktor.",
+          "Ang maintenance na gamot ay tumutulong sa pagkontrol ng mga pangmatagalang kondisyon tulad ng hypertension. Mahalagang inumin ito ayon sa reseta at tagubilin ng iyong doktor.",
 
         points: [
           "Alamin ang pangalan ng iyong maintenance na gamot.",
@@ -557,7 +557,7 @@ const filipinoTopics = {
         title: "Herbal na Gamot at mga Online na Pahayag",
 
         text:
-          "Maraming produkto sa internet ang nagsasabing kaya nilang gamutin ang altapresyon. Hindi lahat ng ganitong pahayag ay totoo o suportado ng sapat na ebidensiya.",
+          "Maraming produkto sa internet ang nagsasabing kaya nilang gamutin ang hypertension. Hindi lahat ng ganitong pahayag ay totoo o suportado ng sapat na ebidensiya.",
 
         points: [
           "Hindi ibig sabihin na ligtas ang isang produkto dahil natural o herbal ito.",
@@ -656,7 +656,7 @@ const filipinoTopics = {
 
     question: {
       text:
-        "May nakita kang Facebook post na nagsasabing kayang pagalingin ang altapresyon sa loob lamang ng tatlong araw. Ano ang dapat mong unang gawin?",
+        "May nakita kang Facebook post na nagsasabing kayang pagalingin ang hypertension sa loob lamang ng tatlong araw. Ano ang dapat mong unang gawin?",
 
       options: [
         "I-share agad dahil maraming likes ang post.",

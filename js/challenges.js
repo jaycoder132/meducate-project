@@ -93,7 +93,7 @@ const detectiveCases = {
 
       bilingual(
         "Calamansi juice is not a proven replacement for prescribed hypertension medication.",
-        "Ang calamansi juice ay hindi napatunayang kapalit ng maintenance na gamot para sa altapresyon."
+        "Ang calamansi juice ay hindi napatunayang kapalit ng maintenance na gamot para sa hypertension."
       ),
 
       [
@@ -131,7 +131,7 @@ const detectiveCases = {
 
       bilingual(
         "Hypertension often has no noticeable symptoms. Feeling well does not guarantee normal blood pressure.",
-        "Maaaring walang sintomas ang altapresyon. Hindi garantiya ang magandang pakiramdam na normal ang presyon."
+        "Maaaring walang sintomas ang hypertension. Hindi garantiya ang magandang pakiramdam na normal ang hypertension."
       ),
 
       [
@@ -141,7 +141,7 @@ const detectiveCases = {
         ),
         bilingual(
           "Discourages blood pressure monitoring",
-          "Hinihikayat na huwag magpasukat ng presyon"
+          "Hinihikayat na huwag magpasukat ng hypertension"
         )
       ],
 
@@ -163,12 +163,12 @@ const detectiveCases = {
 
       bilingual(
         "High blood pressure can occur without symptoms. Regular monitoring is important. Source: WHO Hypertension Fact Sheet.",
-        "Maaaring walang sintomas ang altapresyon. Mahalaga ang regular na pagsukat ng presyon. Sanggunian: WHO Hypertension Fact Sheet."
+        "Maaaring walang sintomas ang hypertension. Mahalaga ang regular na pagsukat ng hypertension. Sanggunian: WHO Hypertension Fact Sheet."
       ),
 
       bilingual(
         "The statement is consistent with established hypertension guidance from WHO.",
-        "Ang pahayag ay naaayon sa gabay ng WHO tungkol sa altapresyon."
+        "Ang pahayag ay naaayon sa gabay ng WHO tungkol sa hypertension."
       ),
 
       [
@@ -243,7 +243,7 @@ const detectiveCases = {
 
       bilingual(
         "A guaranteed three-day cure is an unsupported claim. Hypertension generally requires ongoing management.",
-        "Walang sapat na patunay sa garantisadong paggaling sa loob ng tatlong araw. Karaniwang nangangailangan ng tuloy-tuloy na pangangalaga ang altapresyon."
+        "Walang sapat na patunay sa garantisadong paggaling sa loob ng tatlong araw. Karaniwang nangangailangan ng tuloy-tuloy na pangangalaga ang hypertension."
       ),
 
       [
@@ -326,7 +326,7 @@ const detectiveCases = {
 
       bilingual(
         "Sea salt and rock salt still contain sodium. Excess sodium can contribute to elevated blood pressure.",
-        "May sodium pa rin ang sea salt at rock salt. Maaaring magpataas ng presyon ang sobrang sodium."
+        "May sodium pa rin ang sea salt at rock salt. Maaaring magpataas ng hypertension ang sobrang sodium."
       ),
 
       [
@@ -358,7 +358,7 @@ const detectiveCases = {
 
       bilingual(
         "Our special meal is low in sodium and suitable for every person with hypertension.",
-        "Mababa raw sa sodium ang aming special meal at angkop para sa lahat ng may altapresyon."
+        "Mababa raw sa sodium ang aming special meal at angkop para sa lahat ng may hypertension."
       ),
 
       bilingual(
@@ -395,12 +395,12 @@ const detectiveCases = {
 
       bilingual(
         "Regular physical activity, such as walking when appropriate, can support blood pressure control.",
-        "Ang regular at angkop na pisikal na aktibidad, tulad ng paglalakad, ay makatutulong sa pagkontrol ng presyon."
+        "Ang regular at angkop na pisikal na aktibidad, tulad ng paglalakad, ay makatutulong sa pagkontrol ng hypertension."
       ),
 
       bilingual(
         "Appropriate physical activity is an established part of hypertension management.",
-        "Ang angkop na pisikal na aktibidad ay bahagi ng wastong pangangalaga sa altapresyon."
+        "Ang angkop na pisikal na aktibidad ay bahagi ng wastong pangangalaga sa hypertension."
       ),
 
       [
@@ -443,7 +443,7 @@ const detectiveCases = {
       [
         bilingual(
           "Oversimplifies hypertension management",
-          "Sobrang pinapasimple ang paggamot sa altapresyon"
+          "Sobrang pinapasimple ang paggamot sa hypertension"
         ),
         bilingual(
           "Encourages unsupervised treatment changes",
@@ -514,12 +514,12 @@ const detectiveCases = {
 
       bilingual(
         "Our herbal supplement is FDA registered and recommended for people with hypertension.",
-        "FDA registered daw ang aming herbal supplement at inirerekomenda para sa may altapresyon."
+        "FDA registered daw ang aming herbal supplement at inirerekomenda para sa may hypertension."
       ),
 
       bilingual(
         "The registration and claimed recommendation must be verified. Registration alone does not establish effectiveness for treating hypertension.",
-        "Kailangang kumpirmahin ang registration at rekomendasyon. Ang pagiging registered ay hindi awtomatikong patunay na epektibo ito sa paggamot ng altapresyon."
+        "Kailangang kumpirmahin ang registration at rekomendasyon. Ang pagiging registered ay hindi awtomatikong patunay na epektibo ito sa paggamot ng hypertension."
       ),
 
       [
@@ -708,7 +708,7 @@ const detectiveCases = {
 
       bilingual(
         "Forwarded: A new hypertension guideline was released yesterday. Everyone should follow the new recommendations.",
-        "Forwarded: May bagong guideline daw sa altapresyon kahapon. Dapat sundin na raw ito ng lahat."
+        "Forwarded: May bagong guideline daw sa hypertension kahapon. Dapat sundin na raw ito ng lahat."
       ),
 
       bilingual(
@@ -820,7 +820,7 @@ const detectiveCases = {
 
       bilingual(
         "A person claiming to be a medical specialist recommends a new supplement for hypertension, but provides no credentials or references.",
-        "May taong nagsasabing espesyalista siya at nagrerekomenda ng bagong supplement para sa altapresyon, ngunit walang ipinakitang kredensiyal o sanggunian."
+        "May taong nagsasabing espesyalista siya at nagrerekomenda ng bagong supplement para sa hypertension, ngunit walang ipinakitang kredensiyal o sanggunian."
       ),
 
       bilingual(
