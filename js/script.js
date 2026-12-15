@@ -446,136 +446,24 @@ document.querySelectorAll(".nav-link").forEach(link => {
 updateProgress();
 
 
-// =====================================
-// PART 03 - MYTH VS FACT CHALLENGE
-// =====================================
+// ==========================================
+// MEDUCATE 2.0 - REVISION 03
+// HEALTH MISINFORMATION DETECTIVE
+// ==========================================
 
-// 1. QUESTION BANK
-const challengeQuestions = {
+// 1. CHALLENGE VARIABLES
 
-  hypertension: [
-    {
-      statement: "People with hypertension always have symptoms.",
-      answer: "myth",
-      explanation: "Hypertension often has no noticeable symptoms. Regular blood pressure monitoring is important."
-    },
-    {
-      statement: "Too much sodium can contribute to high blood pressure.",
-      answer: "fact",
-      explanation: "Excessive sodium intake can increase blood pressure. Reducing sodium can support blood pressure control."
-    },
-    {
-      statement: "Only older adults can develop hypertension.",
-      answer: "myth",
-      explanation: "Hypertension can occur in younger adults and even children, although risk generally increases with age."
-    },
-    {
-      statement: "Regular physical activity can help manage blood pressure.",
-      answer: "fact",
-      explanation: "Appropriate regular physical activity can help reduce blood pressure and support cardiovascular health."
-    },
-    {
-      statement: "You should stop prescribed blood pressure medicine when you feel better.",
-      answer: "myth",
-      explanation: "Feeling better does not necessarily mean blood pressure is controlled without treatment. Consult your healthcare professional before changing medication."
-    }
-  ],
-
-  diabetes: [
-    {
-      statement: "Diabetes affects how the body regulates blood glucose.",
-      answer: "fact",
-      explanation: "Diabetes involves problems with insulin production, insulin action, or both, resulting in elevated blood glucose."
-    },
-    {
-      statement: "Everyone with diabetes must avoid all carbohydrates.",
-      answer: "myth",
-      explanation: "Carbohydrates can be part of an individualized diabetes meal plan. Portion sizes and food choices matter."
-    },
-    {
-      statement: "Regular physical activity can support diabetes management.",
-      answer: "fact",
-      explanation: "Physical activity can help improve insulin sensitivity and support overall health."
-    },
-    {
-      statement: "Diabetes always causes obvious symptoms.",
-      answer: "myth",
-      explanation: "Some people, especially those with type 2 diabetes, may have few or no noticeable symptoms."
-    },
-    {
-      statement: "Diabetes can affect the eyes, kidneys, nerves, and heart.",
-      answer: "fact",
-      explanation: "Persistently elevated blood glucose can contribute to complications involving several organs."
-    }
-  ],
-
-  medication: [
-    {
-      statement: "Prescription medicines can be safely shared with family members.",
-      answer: "myth",
-      explanation: "Prescription medicines are selected for individual patients. Sharing them can cause harm."
-    },
-    {
-      statement: "Reading medication labels helps prevent medication errors.",
-      answer: "fact",
-      explanation: "Labels provide important information about dosage, instructions, warnings, and storage."
-    },
-    {
-      statement: "Natural or herbal products are always safe.",
-      answer: "myth",
-      explanation: "Natural products can cause side effects and interact with medicines."
-    },
-    {
-      statement: "A pharmacist can help explain unclear medication instructions.",
-      answer: "fact",
-      explanation: "Pharmacists can clarify how medicines should be used and explain relevant precautions."
-    },
-    {
-      statement: "Taking a larger dose than prescribed makes medicine work better.",
-      answer: "myth",
-      explanation: "Taking more than the prescribed dose can increase the risk of toxicity and other serious adverse effects."
-    }
-  ],
-
-  literacy: [
-    {
-      statement: "A health post with thousands of likes is automatically reliable.",
-      answer: "myth",
-      explanation: "Popularity does not prove accuracy. Medical claims should be checked against trustworthy sources."
-    },
-    {
-      statement: "Checking the author and evidence helps evaluate health information.",
-      answer: "fact",
-      explanation: "Identifying qualified authors and supporting evidence is an important part of evaluating online health information."
-    },
-    {
-      statement: "Every website ending in .com contains false health information.",
-      answer: "myth",
-      explanation: "Website domains alone cannot determine reliability. Evaluate authorship, evidence, transparency, and credibility."
-    },
-    {
-      statement: "Online health misinformation can influence unsafe decisions.",
-      answer: "fact",
-      explanation: "False or misleading health claims may encourage people to delay care or use unsafe treatments."
-    },
-    {
-      statement: "You should verify medical claims before sharing them online.",
-      answer: "fact",
-      explanation: "Checking credible sources before sharing information helps reduce the spread of misinformation."
-    }
-  ]
-
-};
-
-
-// 2. GAME VARIABLES
+let detectiveLanguage = "en";
 let challengeTopic = null;
 let questionIndex = 0;
 let challengeScore = 0;
 let questionAnswered = false;
+let selectedClassification = null;
+let detectiveHistory = [];
 
 
-// 3. FIND GAME ELEMENTS
+// 2. FIND HTML ELEMENTS
+
 const mythFactSection =
   document.getElementById("mythFactSection");
 
@@ -588,233 +476,854 @@ const challengeGame =
 const challengeResults =
   document.getElementById("challengeResults");
 
-const mythButton =
-  document.getElementById("mythButton");
-
-const factButton =
-  document.getElementById("factButton");
-
 const nextQuestionButton =
   document.getElementById("nextQuestionButton");
 
+const detectiveButtons =
+  document.querySelectorAll(".detective-option");
 
-// 4. SHOW CHALLENGE HOME
+
+// 3. TRANSLATION HELPER
+
+function detectiveText(en, fil) {
+  return detectiveLanguage === "fil" ? fil : en;
+}
+
+function getDetectiveText(content) {
+  return content[detectiveLanguage];
+}
+
+
+// 4. TOPIC NAMES
+
+function getDetectiveTopicName(topicId) {
+
+  const names = {
+
+    hypertension: bilingual(
+      "Understanding Hypertension",
+      "Pag-unawa sa Hypertension"
+    ),
+
+    diabetes: bilingual(
+      "Healthy Filipino Lifestyle",
+      "Malusog na Pamumuhay ng Pilipino"
+    ),
+
+    medication: bilingual(
+      "Medication Safety",
+      "Ligtas na Paggamit ng Gamot"
+    ),
+
+    literacy: bilingual(
+      "Digital Health Literacy",
+      "Impormasyong Pangkalusugan Online"
+    )
+
+  };
+
+  return getDetectiveText(names[topicId]);
+
+}
+
+
+// 5. CLASSIFICATION NAMES
+
+function classificationName(answer) {
+
+  const names = {
+
+    reliable: bilingual(
+      "Reliable Information",
+      "Mapagkakatiwalaang Impormasyon"
+    ),
+
+    misleading: bilingual(
+      "Misleading Information",
+      "Mapanlinlang na Impormasyon"
+    ),
+
+    verify: bilingual(
+      "Needs Verification",
+      "Kailangan Pang Suriin"
+    )
+
+  };
+
+  return getDetectiveText(names[answer]);
+
+}
+
+
+// 6. UPDATE INTERFACE LANGUAGE
+
+function updateDetectiveLabels() {
+
+  const labels = {
+
+    backFromChallenge: [
+      "← Back to Dashboard",
+      "← Bumalik sa Dashboard"
+    ],
+
+    detectiveTitle: [
+      "Health Misinformation Detective",
+      "Detektib ng Impormasyong Pangkalusugan"
+    ],
+
+    detectiveDescription: [
+      "Learn to identify misleading health information and make informed health decisions.",
+      "Matutong kumilala ng maling impormasyong pangkalusugan at gumawa ng wastong desisyon."
+    ],
+
+    detectiveWelcome: [
+      "Become a Health Misinformation Detective!",
+      "Maging Detektib ng Impormasyong Pangkalusugan!"
+    ],
+
+    detectiveIntro: [
+      "Examine fictional online posts, identify warning signs, and learn how to verify health claims.",
+      "Suriin ang mga halimbawang online post, kilalanin ang mga babala, at matutong magkumpirma ng impormasyon."
+    ],
+
+    detectiveNotice: [
+      "All posts, accounts, and messages in this activity are fictional and created for educational purposes.",
+      "Ang lahat ng post, account, at mensahe sa aktibidad na ito ay gawa-gawa para sa layuning pang-edukasyon."
+    ],
+
+    detectiveChooseTitle: [
+      "Choose Your Challenge",
+      "Pumili ng Hamon"
+    ],
+
+    detectiveBadge: [
+      "ANALYZE THE CLAIM",
+      "SURIIN ANG PAHAYAG"
+    ],
+
+    detectiveQuestion: [
+      "How would you classify this information?",
+      "Paano mo susuriin ang impormasyong ito?"
+    ],
+
+    detectiveInstruction: [
+      "Examine the claim and its source before choosing your answer.",
+      "Suriin ang pahayag at pinagmulan nito bago pumili ng sagot."
+    ],
+
+    reliableLabel: [
+      "Reliable Information",
+      "Mapagkakatiwalaang Impormasyon"
+    ],
+
+    reliableDescription: [
+      "Supported by credible evidence",
+      "May sapat at mapagkakatiwalaang ebidensiya"
+    ],
+
+    misleadingLabel: [
+      "Misleading Information",
+      "Mapanlinlang na Impormasyon"
+    ],
+
+    misleadingDescription: [
+      "Contains false or harmful claims",
+      "May mali o mapanganib na pahayag"
+    ],
+
+    verifyLabel: [
+      "Needs Verification",
+      "Kailangan Pang Suriin"
+    ],
+
+    verifyDescription: [
+      "Not enough information to decide",
+      "Kulang ang impormasyon upang makapagpasya"
+    ],
+
+    fictionalLabel: [
+      "FICTIONAL EXAMPLE",
+      "HALIMBAWANG GAWA-GAWA"
+    ],
+
+    postMetadata: [
+      "Simulated online content",
+      "Halimbawang online content"
+    ],
+
+    socialDisclaimer: [
+      "Educational simulation - not an actual post.",
+      "Halimbawang pang edukasyon - hindi tunay na post."
+    ],
+
+    cluesTitle: [
+      "Important Clues",
+      "Mahahalagang Palatandaan"
+    ],
+
+    verificationTitle: [
+      "What Should You Do?",
+      "Ano ang Dapat Mong Gawin?"
+    ],
+
+    detectiveSourceTitle: [
+      "Credible Reference",
+      "Mapagkakatiwalaang Sanggunian"
+    ],
+
+    detectiveResultTitle: [
+      "Challenge Completed!",
+      "Natapos Mo ang Hamon!"
+    ],
+
+    detectiveResultDescription: [
+      "You have completed the misinformation challenge.",
+      "Natapos mo ang hamon sa pagsusuri ng impormasyon."
+    ],
+
+    correctCasesLabel: [
+      "Correct Classifications",
+      "Mga Tamang Sagot"
+    ],
+
+    reviewCasesLabel: [
+      "Cases to Review",
+      "Mga Kasong Dapat Balikan"
+    ],
+
+    playAgainButton: [
+      "Play Again ↻",
+      "Subukan Muli ↻"
+    ],
+
+    chooseAnotherButton: [
+      "Choose Another Topic",
+      "Pumili ng Ibang Paksa"
+    ]
+
+  };
+
+  Object.entries(labels).forEach(([id, text]) => {
+
+    document.getElementById(id).textContent =
+      detectiveText(text[0], text[1]);
+
+  });
+
+
+  // Translate topic cards
+
+  document.querySelectorAll(".challenge-topic-card")
+    .forEach(card => {
+
+      const topicId = card.dataset.challenge;
+
+      card.querySelector("strong").textContent =
+        getDetectiveTopicName(topicId);
+
+      card.querySelector("small").textContent =
+        detectiveText("5 Cases", "5 Kaso");
+
+      card.querySelector(".challenge-start").textContent =
+        detectiveText(
+          "Start Challenge →",
+          "Simulan ang Hamon →"
+        );
+
+    });
+
+
+  // Highlight selected language
+
+  const englishButton =
+    document.getElementById("detectiveEnglish");
+
+  const filipinoButton =
+    document.getElementById("detectiveFilipino");
+
+  englishButton.classList.toggle(
+    "active",
+    detectiveLanguage === "en"
+  );
+
+  filipinoButton.classList.toggle(
+    "active",
+    detectiveLanguage === "fil"
+  );
+
+  englishButton.setAttribute(
+    "aria-pressed",
+    detectiveLanguage === "en"
+  );
+
+  filipinoButton.setAttribute(
+    "aria-pressed",
+    detectiveLanguage === "fil"
+  );
+
+  mythFactSection.lang = detectiveLanguage;
+
+}
+
+
+// 7. CHANGE CHALLENGE LANGUAGE
+
+function changeDetectiveLanguage(language) {
+
+  if (language !== "en" && language !== "fil") return;
+
+  detectiveLanguage = language;
+
+  updateDetectiveLabels();
+
+  // Refresh the current screen without resetting score
+
+  if (!challengeGame.hidden) {
+    renderDetectiveCase();
+  }
+
+  if (!challengeResults.hidden) {
+    showChallengeResults();
+  }
+
+}
+
+
+// 8. OPEN CHALLENGE HOME
+
 function openChallengeHome() {
 
-  // Hide dashboard learning content
   document.getElementById("communityInfo").hidden = true;
   document.getElementById("simulatorSection").hidden = true;
   document.getElementById("courses").hidden = true;
+
   document.querySelector(".stats-grid").hidden = true;
   document.querySelector(".welcome-banner").hidden = true;
+
   lessonPanel.hidden = true;
 
-  // Show challenge selection
   mythFactSection.hidden = false;
+
   challengeHome.hidden = false;
   challengeGame.hidden = true;
   challengeResults.hidden = true;
 
+  // Follow the learning module language when available
+
+  detectiveLanguage = currentLanguage;
+
+  updateDetectiveLabels();
+
   mythFactSection.scrollIntoView({
     behavior: "smooth"
   });
+
 }
 
 
-// 5. RESTORE THE DASHBOARD
+// 9. RESTORE DASHBOARD
+
 function restoreDashboard() {
 
   mythFactSection.hidden = true;
+
   document.getElementById("simulatorSection").hidden = true;
+
   lessonPanel.hidden = true;
 
   document.getElementById("communityInfo").hidden = false;
   document.getElementById("courses").hidden = false;
+
   document.querySelector(".stats-grid").hidden = false;
   document.querySelector(".welcome-banner").hidden = false;
+
+  // Highlight the Dashboard navigation link
+
+  document.querySelectorAll(".nav-link")
+    .forEach(link => {
+
+      link.classList.toggle(
+        "active",
+        link.dataset.section === "dashboard"
+      );
+
+    });
 
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
+
 }
 
 
-// 6. START A CHALLENGE
+// 10. START CHALLENGE
+
 function startChallenge(topicId) {
 
-  if (!challengeQuestions[topicId]) return;
+  if (!detectiveCases[topicId]) return;
 
   challengeTopic = topicId;
   questionIndex = 0;
   challengeScore = 0;
   questionAnswered = false;
+  selectedClassification = null;
+  detectiveHistory = [];
 
   challengeHome.hidden = true;
   challengeResults.hidden = true;
   challengeGame.hidden = false;
 
-  const challengeTitles = {
-  hypertension: "Hypertension",
-  diabetes: "Diabetes Mellitus",
-  medication: "Medication Safety",
-  literacy: "Digital Health Literacy"
-  };
+  renderDetectiveCase();
 
-  document.getElementById("gameTopicName").textContent =
-    challengeTitles[topicId];
+  challengeGame.scrollIntoView({
+    behavior: "smooth"
+  });
 
-  showChallengeQuestion();
 }
 
 
-// 7. DISPLAY A QUESTION
-function showChallengeQuestion() {
+// 11. DISPLAY CURRENT CASE
 
-  const questions = challengeQuestions[challengeTopic];
-  const question = questions[questionIndex];
+function renderDetectiveCase() {
 
-  questionAnswered = false;
+  const cases = detectiveCases[challengeTopic];
+  const currentCase = cases[questionIndex];
 
-  document.getElementById("gameStatement").textContent =
-    question.statement;
+  document.getElementById("gameTopicName").textContent =
+    getDetectiveTopicName(challengeTopic);
 
   document.getElementById("gameScore").textContent =
-    `Score: ${challengeScore}`;
+    detectiveText("Score: ", "Puntos: ") + challengeScore;
 
   document.getElementById("gameQuestionCounter").textContent =
-    `Question ${questionIndex + 1} of ${questions.length}`;
+    detectiveText(
+      `Case ${questionIndex + 1} of ${cases.length}`,
+      `Kaso ${questionIndex + 1} sa ${cases.length}`
+    );
+
+  const completedCases =
+    questionIndex + (questionAnswered ? 1 : 0);
 
   const percentage = Math.round(
-    ((questionIndex + 1) / questions.length) * 100
+    completedCases / cases.length * 100
   );
 
   document.getElementById("gameProgressPercent").textContent =
-    `${percentage}%`;
+    percentage + "%";
 
   document.getElementById("gameProgressFill").style.width =
-    `${percentage}%`;
+    percentage + "%";
 
-  // Reset buttons
-  mythButton.disabled = false;
-  factButton.disabled = false;
 
-  mythButton.classList.remove("selected");
-  factButton.classList.remove("selected");
+  // Display the fictional post
 
-  document.getElementById("gameFeedback").hidden = true;
-  nextQuestionButton.hidden = true;
+  document.getElementById("postPlatform").textContent =
+    currentCase.platform;
+
+  document.getElementById("postAuthor").textContent =
+    currentCase.author;
+
+  document.getElementById("postAvatar").textContent =
+    currentCase.author.charAt(0);
+
+  document.getElementById("postContent").textContent =
+    getDetectiveText(currentCase.content);
+
+
+  // Optional post photograph
+
+  const image = document.getElementById("postImage");
+
+  if (currentCase.image) {
+
+    image.onerror = () => {
+      image.hidden = true;
+    };
+
+    image.hidden = false;
+    image.src = currentCase.image;
+
+  } else {
+
+    image.hidden = true;
+    image.removeAttribute("src");
+
+  }
+
+
+  // Fictional engagement information
+
+  const engagement =
+    document.getElementById("postEngagement");
+
+  engagement.hidden =
+    currentCase.platform === "Messenger Message";
+
+  document.getElementById("postLikes").textContent =
+    detectiveText(
+      "1.2K simulated reactions",
+      "1.2K halimbawang reactions"
+    );
+
+  document.getElementById("postShares").textContent =
+    detectiveText(
+      "850 simulated shares",
+      "850 halimbawang shares"
+    );
+
+
+  // Change the post appearance by platform
+
+  const socialPost = document.getElementById("socialPost");
+
+  socialPost.className = "social-post";
+
+  if (currentCase.platform === "Messenger Message") {
+
+    socialPost.classList.add("messenger-style");
+
+  } else if (currentCase.platform === "Online Advertisement") {
+
+    socialPost.classList.add("advertisement-style");
+
+  } else {
+
+    socialPost.classList.add("facebook-style");
+
+  }
+
+
+  // Reset or restore answer appearance
+
+  detectiveButtons.forEach(button => {
+
+    button.disabled = questionAnswered;
+
+    button.classList.remove(
+      "selected",
+      "correct-choice",
+      "incorrect-choice"
+    );
+
+    if (questionAnswered) {
+
+      if (button.dataset.answer === currentCase.answer) {
+        button.classList.add("correct-choice");
+      }
+
+      if (
+        button.dataset.answer === selectedClassification &&
+        selectedClassification !== currentCase.answer
+      ) {
+        button.classList.add("incorrect-choice");
+      }
+
+    }
+
+  });
+
+
+  // Show feedback only after answering
+
+  document.getElementById("gameFeedback").hidden =
+    !questionAnswered;
+
+  nextQuestionButton.hidden = !questionAnswered;
 
   nextQuestionButton.textContent =
-    questionIndex === questions.length - 1
-      ? "View Results →"
-      : "Next Question →";
+    questionIndex === cases.length - 1
+      ? detectiveText(
+          "View Results →",
+          "Tingnan ang Resulta →"
+        )
+      : detectiveText(
+          "Next Case →",
+          "Susunod na Kaso →"
+        );
+
+  if (questionAnswered) {
+    showDetectiveFeedback();
+  }
+
 }
 
 
-// 8. CHECK THE PLAYER'S ANSWER
-function submitChallengeAnswer(selectedAnswer) {
+// 12. CHECK SELECTED CLASSIFICATION
 
-  // Prevent answering twice
+function submitChallengeAnswer(answer) {
+
   if (questionAnswered) return;
 
+  const currentCase =
+    detectiveCases[challengeTopic][questionIndex];
+
   questionAnswered = true;
+  selectedClassification = answer;
 
-  const question =
-    challengeQuestions[challengeTopic][questionIndex];
+  const correct = answer === currentCase.answer;
 
-  const isCorrect = selectedAnswer === question.answer;
-
-  if (isCorrect) {
+  if (correct) {
     challengeScore += 10;
   }
 
-  // Highlight selected button
-  const selectedButton =
-    selectedAnswer === "myth" ? mythButton : factButton;
+  detectiveHistory.push({
 
-  selectedButton.classList.add("selected");
+    index: questionIndex,
+    selected: answer,
+    correct: correct
 
-  mythButton.disabled = true;
-  factButton.disabled = true;
+  });
 
-  // Display feedback
-  const feedback = document.getElementById("gameFeedback");
+  renderDetectiveCase();
 
-  feedback.hidden = false;
-  feedback.className = isCorrect
-    ? "game-feedback correct"
-    : "game-feedback incorrect";
+  document.getElementById("gameFeedback")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
 
-  document.getElementById("feedbackTitle").textContent =
-    isCorrect
-      ? "Correct! +10 Points"
-      : `Not quite! This statement is a ${question.answer.toUpperCase()}.`;
-
-  document.getElementById("feedbackExplanation").textContent =
-    question.explanation;
-
-  document.getElementById("gameScore").textContent =
-    `Score: ${challengeScore}`;
-
-  nextQuestionButton.hidden = false;
 }
 
 
-// 9. NEXT QUESTION
+// 13. SHOW EDUCATIONAL FEEDBACK
+
+function showDetectiveFeedback() {
+
+  const currentCase =
+    detectiveCases[challengeTopic][questionIndex];
+
+  const correct =
+    selectedClassification === currentCase.answer;
+
+  const feedback =
+    document.getElementById("gameFeedback");
+
+  feedback.hidden = false;
+
+  feedback.className = correct
+    ? "game-feedback detective-feedback correct"
+    : "game-feedback detective-feedback incorrect";
+
+  document.getElementById("feedbackTitle").textContent =
+    correct
+      ? detectiveText(
+          "Correct Classification! +10 Points",
+          "Tamang Sagot! +10 Puntos"
+        )
+      : detectiveText(
+          "Correct classification: ",
+          "Tamang sagot: "
+        ) + classificationName(currentCase.answer);
+
+  document.getElementById("feedbackExplanation").textContent =
+    getDetectiveText(currentCase.explanation);
+
+
+  // Create the warning signs or credibility clues
+
+  const clueList =
+    document.getElementById("warningSigns");
+
+  clueList.innerHTML = "";
+
+  currentCase.clues.forEach(clue => {
+
+    const item = document.createElement("li");
+
+    item.textContent = getDetectiveText(clue);
+
+    clueList.appendChild(item);
+
+  });
+
+
+  // Recommended action
+
+  document.getElementById("verificationAdvice").textContent =
+    getDetectiveText(currentCase.advice);
+
+
+  // Credible source
+
+  const source =
+    detectiveSources[currentCase.source];
+
+  const sourceLink =
+    document.getElementById("detectiveSourceLink");
+
+  sourceLink.href = source.url;
+  sourceLink.textContent = source.name + " ↗";
+
+}
+
+
+// 14. NEXT CASE
+
 function nextChallengeQuestion() {
 
   if (!questionAnswered) return;
 
-  const total = challengeQuestions[challengeTopic].length;
+  const total = detectiveCases[challengeTopic].length;
 
   if (questionIndex < total - 1) {
+
     questionIndex++;
-    showChallengeQuestion();
+    questionAnswered = false;
+    selectedClassification = null;
+
+    renderDetectiveCase();
+
+    challengeGame.scrollIntoView({
+      behavior: "smooth"
+    });
+
   } else {
+
     showChallengeResults();
+
   }
+
 }
 
 
-// 10. SHOW FINAL RESULTS
+// 15. DISPLAY RESULTS
+
 function showChallengeResults() {
 
   challengeGame.hidden = true;
   challengeResults.hidden = false;
 
-  const total = challengeQuestions[challengeTopic].length;
+  const cases = detectiveCases[challengeTopic];
+
+  const total = cases.length;
   const maximumScore = total * 10;
 
-const scorePercentage = Math.round(
-  (challengeScore / maximumScore) * 100
-);
+  const correctCount =
+    detectiveHistory.filter(item => item.correct).length;
 
-document.getElementById("finalScore").textContent =
-  `${challengeScore} / ${maximumScore} (${scorePercentage}%)`;
+  const incorrectCount =
+    total - correctCount;
 
-  const percentage = (challengeScore / maximumScore) * 100;
+  const percentage = Math.round(
+    challengeScore / maximumScore * 100
+  );
 
-  let message = "";
+  document.getElementById("finalScore").textContent =
+    `${challengeScore} / ${maximumScore} (${percentage}%)`;
+
+  document.getElementById("correctCases").textContent =
+    correctCount;
+
+  document.getElementById("reviewCases").textContent =
+    incorrectCount;
+
+  let message;
 
   if (percentage === 100) {
-    message = "Excellent! You are a Health Fact Detective!";
+
+    message = detectiveText(
+      "Excellent! You correctly classified every health claim.",
+      "Mahusay! Tama ang pagsusuri mo sa lahat ng pahayag."
+    );
+
   } else if (percentage >= 60) {
-    message = "Great effort! Keep improving your health knowledge.";
+
+    message = detectiveText(
+      "Good effort! Review the cases below to strengthen your verification skills.",
+      "Magaling! Balikan ang mga kaso sa ibaba upang mapahusay ang iyong pagsusuri."
+    );
+
   } else {
-    message = "Keep learning! Review the lessons and try again.";
+
+    message = detectiveText(
+      "Keep learning. Practice checking sources and identifying misleading claims.",
+      "Patuloy na matuto. Magsanay sa pagsusuri ng sanggunian at maling impormasyon."
+    );
+
   }
 
   document.getElementById("resultMessage").textContent =
     message;
 
+
+  // Review incorrectly classified cases
+
+  const review =
+    document.getElementById("detectiveReview");
+
+  review.innerHTML = "";
+
+  const incorrectCases =
+    detectiveHistory.filter(item => !item.correct);
+
+  if (incorrectCases.length > 0) {
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = detectiveText(
+      "Review Your Answers",
+      "Balikan ang Iyong mga Sagot"
+    );
+
+    review.appendChild(heading);
+
+    incorrectCases.forEach(item => {
+
+      const currentCase = cases[item.index];
+
+      const card = document.createElement("div");
+
+      card.className = "detective-review-card";
+
+      const title = document.createElement("strong");
+
+      title.textContent = detectiveText(
+        `Case ${item.index + 1}`,
+        `Kaso ${item.index + 1}`
+      );
+
+      const claim = document.createElement("p");
+
+      claim.textContent =
+        getDetectiveText(currentCase.content);
+
+      const classification = document.createElement("p");
+
+      classification.className = "review-classification";
+
+      classification.textContent =
+        detectiveText(
+          "Correct classification: ",
+          "Tamang sagot: "
+        ) + classificationName(currentCase.answer);
+
+      const explanation = document.createElement("p");
+
+      explanation.textContent =
+        getDetectiveText(currentCase.explanation);
+
+      card.append(
+        title,
+        claim,
+        classification,
+        explanation
+      );
+
+      review.appendChild(card);
+
+    });
+
+  }
+
   challengeResults.scrollIntoView({
     behavior: "smooth"
   });
+
 }
 
 
-// 11. CONNECT THE GAME BUTTONS
+// 16. CONNECT ALL BUTTONS
 
 document.querySelectorAll(".challenge-topic-card")
   .forEach(button => {
@@ -825,28 +1334,59 @@ document.querySelectorAll(".challenge-topic-card")
 
   });
 
-mythButton.addEventListener("click", () => {
-  submitChallengeAnswer("myth");
+
+detectiveButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+    submitChallengeAnswer(button.dataset.answer);
+  });
+
 });
 
-factButton.addEventListener("click", () => {
-  submitChallengeAnswer("fact");
-});
 
-nextQuestionButton.addEventListener("click", () => {
-  nextChallengeQuestion();
-});
+document.getElementById("detectiveEnglish")
+  .addEventListener("click", () => {
+    changeDetectiveLanguage("en");
+  });
+
+
+document.getElementById("detectiveFilipino")
+  .addEventListener("click", () => {
+    changeDetectiveLanguage("fil");
+  });
+
+
+nextQuestionButton.addEventListener(
+  "click",
+  nextChallengeQuestion
+);
+
 
 document.getElementById("playAgainButton")
   .addEventListener("click", () => {
     startChallenge(challengeTopic);
   });
 
+
 document.getElementById("chooseAnotherButton")
-  .addEventListener("click", openChallengeHome);
+  .addEventListener("click", () => {
+
+    challengeGame.hidden = true;
+    challengeResults.hidden = true;
+    challengeHome.hidden = false;
+
+    updateDetectiveLabels();
+
+    challengeHome.scrollIntoView({
+      behavior: "smooth"
+    });
+
+  });
+
 
 document.getElementById("backFromChallenge")
   .addEventListener("click", restoreDashboard);
+
 
 // ======================================
 // PART 04 - HEALTH DECISION SIMULATOR
