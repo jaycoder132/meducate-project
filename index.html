@@ -38,7 +38,7 @@
         </a>
 
         <a href="#" class="nav-link" data-section="challenges">
-          <span>★</span> Challenges
+          <span>★</span> Misinformation Detective 
         </a>
 
         <a href="#" class="nav-link" data-section="simulator">
@@ -49,6 +49,25 @@
           <span>◷</span> My Progress
         </a>
       </nav>
+
+    <!-- MEDUCATE PRIVACY BUTTON -->
+    <button type="button"
+            id="openPrivacyButton"
+            class="privacy-nav-button">
+      <svg width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+      <span>Privacy &amp; Safety</span>
+    </button>
 
       <div class="sidebar-bottom">
         <p>Learn better. Live healthier.</p>
@@ -72,7 +91,7 @@
           <div class="avatar">MD</div>
           <div>
             <strong>Meducate Learner</strong>
-            <small>Guest Access</small>
+            <small>Anonymous Guest Access</small>
           </div>
         </div>
       </header>
@@ -181,6 +200,14 @@
           </div>
         </div>
       </section>
+
+        <div class="session-privacy-note">
+          <span aria-hidden="true">ⓘ</span>
+          <p>
+            Your learning progress is temporarily saved
+            in this browser session. No account is required.
+          </p>
+        </div>
 
       <!-- HEALTH TOPICS -->
       <section id="courses" class="courses-section">
@@ -427,306 +454,717 @@
         </div>
       </section>
       
-
-      <!-- ===================================
-        PART 03 - MYTH VS FACT CHALLENGE
-      =================================== -->
-
+      
+      <!-- =====================================
+        MEDUCATE 2.0 - REVISION 03
+        HEALTH MISINFORMATION DETECTIVE
+      ===================================== -->
       <section id="mythFactSection" class="myth-fact-section" hidden>
+          <button id="backFromChallenge" class="back-button">
+            ← Back to Dashboard
+          </button>
 
-        <button id="backFromChallenge" class="back-button">
-          ← Back to Dashboard
-        </button>
-
-        <div class="challenge-heading">
-          <p class="eyebrow">MEDUCATE INTERACTIVE CHALLENGE</p>
-          <h2>Myth vs. Fact Challenge</h2>
-          <p>
-            Can you separate health myths from medical facts?
-            Test your knowledge and learn something new!
-          </p>
-        </div>
-
-        <!-- TOPIC SELECTION SCREEN -->
-        <div id="challengeHome">
-
-          <div class="challenge-intro">
-            <div>
-              <span class="challenge-label">READY TO PLAY?</span>
-              <h3>Become a Health Fact Detective!</h3>
-              <p>
-                Choose a health topic and answer five
-                Myth vs. Fact questions.
-              </p>
-            </div>
-
-            <div class="challenge-illustration" aria-hidden="true">
-              ?
+          <!-- LANGUAGE SELECTOR -->
+          <div class="language-toolbar">
+            <span class="language-label">
+              Challenge Language / Wika
+            </span>
+            <div class="language-options">
+              <button id="detectiveEnglish"
+                  class="language-button active"
+                  aria-pressed="true">
+                English
+              </button>
+              <button id="detectiveFilipino"
+                  class="language-button"
+                  aria-pressed="false">
+                Filipino
+              </button>
             </div>
           </div>
 
-          <h3 class="choose-title">Choose Your Challenge</h3>
+          <!-- FEATURE HEADING -->
+          <div class="challenge-heading">
+            <p class="eyebrow">
+              MEDUCATE 2.0 | BARANGAY CAA
+            </p>
+            <h2 id="detectiveTitle">
+              Health Misinformation Detective
+            </h2>
+            <p id="detectiveDescription">
+              Learn to identify misleading health information
+              and make informed health decisions.
+            </p>
+          </div>
 
+          <!-- SCREEN 1: TOPIC SELECTION -->
+          <div id="challengeHome">
+            <div class="challenge-intro">
+              <div>
+                <span class="challenge-label">
+                  THINK BEFORE YOU TRUST
+                </span>
+                <h3 id="detectiveWelcome">
+                  Become a Health Misinformation Detective!
+                </h3>
+                <p id="detectiveIntro">
+                  Examine fictional online posts, identify warning
+                  signs, and learn how to verify health claims.
+                </p>
+              </div>       
+            <div class="challenge-illustration"
+                aria-hidden="true">
+                ◎
+            </div>
+          </div>
+          <div class="detective-notice" id="detectiveNotice">
+            All posts, accounts, and messages in this activity
+            are fictional and created for educational purposes.
+          </div>
+          <h3 class="choose-title" id="detectiveChooseTitle">
+            Choose Your Challenge
+          </h3>
           <div class="challenge-topic-grid">
-
             <button class="challenge-topic-card"
                     data-challenge="hypertension">
               <span class="challenge-topic-icon">♥</span>
-              <strong>Hypertension</strong>
-              <small>5 Questions</small>
-              <span class="challenge-start">Start Challenge →</span>
+              <strong>Understanding Hypertension</strong>
+              <small>5 Cases</small>
+              <span class="challenge-start">
+                Start Challenge →
+              </span>
             </button>
-
             <button class="challenge-topic-card"
                     data-challenge="diabetes">
-              <span class="challenge-topic-icon">✚</span>
-              <strong>Diabetes Mellitus</strong>
-              <small>5 Questions</small>
-              <span class="challenge-start">Start Challenge →</span>
+              <span class="challenge-topic-icon">♧</span>
+              <strong>Healthy Filipino Lifestyle</strong>
+              <small>5 Cases</small>
+              <span class="challenge-start">
+                Start Challenge →
+              </span>
             </button>
-
             <button class="challenge-topic-card"
                     data-challenge="medication">
               <span class="challenge-topic-icon">✚</span>
               <strong>Medication Safety</strong>
-              <small>5 Questions</small>
-              <span class="challenge-start">Start Challenge →</span>
+              <small>5 Cases</small>
+              <span class="challenge-start">
+                Start Challenge →
+              </span>
             </button>
-
             <button class="challenge-topic-card"
                     data-challenge="literacy">
               <span class="challenge-topic-icon">◎</span>
               <strong>Digital Health Literacy</strong>
-              <small>5 Questions</small>
-              <span class="challenge-start">Start Challenge →</span>
+              <small>5 Cases</small>
+              <span class="challenge-start">
+                Start Challenge →
+              </span>
             </button>
-
           </div>
         </div>
 
-        <!-- QUESTION SCREEN -->
+        <!-- SCREEN 2: INTERACTIVE CHALLENGE -->
         <div id="challengeGame" hidden>
-
           <div class="game-topbar">
-            <span id="gameTopicName">Health Topic</span>
+            <span id="gameTopicName"></span>
             <span id="gameScore">Score: 0</span>
           </div>
-
           <div class="game-progress-info">
-            <span id="gameQuestionCounter">Question 1 of 5</span>
-            <span id="gameProgressPercent">20%</span>
+            <span id="gameQuestionCounter">Case 1 of 5</span>
+            <span id="gameProgressPercent">0%</span>
           </div>
-
           <div class="game-progress-track">
             <div id="gameProgressFill"></div>
           </div>
+        <div class="detective-game-layout">
 
-          <div class="question-card">
-            <p class="question-label">MYTH OR FACT?</p>
-
-            <h3 id="gameStatement">
-              Your health statement will appear here.
-            </h3>
-
-            <div class="answer-grid">
-
-              <button id="mythButton" class="game-answer-button">
-                <span class="answer-symbol">✕</span>
-                <strong>MYTH</strong>
-                <small>This statement is false</small>
-              </button>
-
-              <button id="factButton" class="game-answer-button">
-                <span class="answer-symbol">✓</span>
-                <strong>FACT</strong>
-                <small>This statement is true</small>
-              </button>
-
+        <!-- SIMULATED SOCIAL MEDIA POST -->
+        <article id="socialPost" class="social-post">
+          <div class="social-platform-bar">
+            <span id="postPlatform">Facebook Post</span>
+            <span class="fictional-label"
+                  id="fictionalLabel">
+              FICTIONAL EXAMPLE
+            </span>
+          </div>
+          <div class="social-profile">
+            <div class="social-avatar"
+                aria-hidden="true">
+            <span id="postAvatar">H</span>
             </div>
-
-            <div id="gameFeedback" class="game-feedback"
-                aria-live="polite" hidden>
-              <h4 id="feedbackTitle"></h4>
-              <p id="feedbackExplanation"></p>
+            <div>
+              <strong id="postAuthor"></strong>
+              <small id="postMetadata">
+                Simulated online content
+              </small>
             </div>
+            <span class="social-more"
+                  aria-hidden="true">
+              •••
+            </span>
+          </div>
+          <div class="social-post-body">
+            <p id="postContent"></p>
+            <img id="postImage"
+                class="social-post-image"
+                alt=""
+                hidden>
+          </div>
+          <div class="social-engagement"
+              id="postEngagement">
+            <span id="postLikes"></span>
+            <span id="postShares"></span>
+          </div>
+          <div class="social-disclaimer"
+              id="socialDisclaimer">
+            Educational simulation — not an actual post.
+          </div>
+        </article>
 
-            <button id="nextQuestionButton"
-                    class="game-next-button" hidden>
-              Next Question →
+        <!-- ANSWER AREA -->
+        <div class="detective-answer-panel">
+          <span class="lesson-badge"
+                id="detectiveBadge">
+            ANALYZE THE CLAIM
+          </span>
+          <h3 id="detectiveQuestion">
+            How would you classify this information?
+          </h3>
+          <p id="detectiveInstruction">
+            Examine the claim and its source before
+            choosing your answer.
+          </p>
+          <div class="detective-options">
+            <button class="detective-option"
+                    data-answer="reliable">
+              <span class="detective-option-icon">✓</span>
+              <span>
+                <strong id="reliableLabel">
+                  Reliable Information
+                </strong>
+                <small id="reliableDescription">
+                  Supported by credible evidence
+                </small>
+              </span>
             </button>
-
+            <button class="detective-option"
+                    data-answer="misleading">
+              <span class="detective-option-icon">!</span>
+              <span>
+                <strong id="misleadingLabel">
+                  Misleading Information
+                </strong>
+                <small id="misleadingDescription">
+                  Contains false or harmful claims
+                </small>
+              </span>
+            </button>
+            <button class="detective-option"
+                    data-answer="verify">
+              <span class="detective-option-icon">?</span>
+              <span>
+                <strong id="verifyLabel">
+                  Needs Verification
+                </strong>
+                <small id="verifyDescription">
+                  Not enough information to decide
+                </small>
+              </span>
+            </button>
           </div>
         </div>
+      </div>
 
-        <!-- RESULTS SCREEN -->
-        <div id="challengeResults" class="results-card" hidden>
-
-          <div class="results-icon">★</div>
-
-          <h2>Challenge Completed!</h2>
-
-          <p>You have completed the Myth vs. Fact Challenge.</p>
-
-          <h3 id="finalScore">0 / 50</h3>
-
-          <p id="resultMessage"></p>
-
-          <div class="results-actions">
-            <button id="playAgainButton" class="game-next-button">
-              Play Again ↻
-            </button>
-
-            <button id="chooseAnotherButton"
-                    class="secondary-button">
-              Choose Another Topic
-            </button>
+      <!-- EDUCATIONAL FEEDBACK -->
+      <div id="gameFeedback"
+            class="game-feedback detective-feedback"
+            aria-live="polite"
+            hidden>
+          <h4 id="feedbackTitle"></h4>
+          <p id="feedbackExplanation"></p>
+          <div class="detective-clues">
+            <h4 id="cluesTitle">
+              Important Clues
+            </h4>
+            <ul id="warningSigns"></ul>
           </div>
-
+          <div class="verification-advice">
+            <h4 id="verificationTitle">
+              What Should You Do?
+            </h4>
+            <p id="verificationAdvice"></p>
+          </div>
+          <div class="detective-source">
+            <h4 id="detectiveSourceTitle">
+              Credible Reference
+            </h4>
+            <a id="detectiveSourceLink"
+              target="_blank"
+              rel="noopener noreferrer">
+            </a>
+          </div>
         </div>
+        <div class="detective-next-area">
+          <button id="nextQuestionButton"
+                  class="game-next-button"
+                  hidden>
+            Next Case →
+          </button>
+        </div>
+      </div>
 
-      </section>
+      <!-- SCREEN 3: RESULTS -->
+      <div id="challengeResults"
+          class="results-card"
+          hidden>
+        <div class="results-icon">★</div>
+        <h2 id="detectiveResultTitle">
+          Challenge Completed!
+        </h2>
+        <p id="detectiveResultDescription">
+          You have completed the misinformation challenge.
+        </p>
+        <h3 id="finalScore">0 / 50</h3>
+        <p id="resultMessage"></p>
+        <div class="detective-summary">
+          <div>
+            <strong id="correctCases">0</strong>
+            <span id="correctCasesLabel">
+              Correct Classifications
+            </span>
+          </div>
+          <div>
+            <strong id="reviewCases">0</strong>
+            <span id="reviewCasesLabel">
+              Cases to Review
+            </span>
+          </div>
+        </div>
+        <div id="detectiveReview"
+            class="detective-review">
+        </div>
+        <div class="results-actions">
+          <button id="playAgainButton"
+                  class="game-next-button">
+            Play Again ↻
+          </button>
+          <button id="chooseAnotherButton"
+                  class="secondary-button">
+            Choose Another Topic
+          </button>
+        </div>
+      </div>
+    </section>
 
 
       <!-- PART 04: HEALTH DECISION SIMULATOR -->
-      <section id="simulatorSection" class="simulator-section" hidden>
-
+      
+      <!-- ======================================
+          MEDUCATE 2.0 - REVISION 04
+          BRANCHING HEALTH DECISION SIMULATOR
+      ======================================= -->
+      <section id="simulatorSection"
+              class="simulator-section"
+              hidden>
         <button id="simBack" class="back-button">
           ← Back to Dashboard
         </button>
 
+        <!-- LANGUAGE SELECTOR -->
+        <div class="language-toolbar">
+          <span class="language-label">
+            Learning Language / Wika
+          </span>
+          <div class="language-options">
+            <button id="simEnglish"
+                    class="language-button active"
+                    aria-pressed="true">
+              English
+            </button>
+            <button id="simFilipino"
+                    class="language-button"
+                    aria-pressed="false">
+              Filipino
+            </button>
+          </div>
+       </div>
+
+        <!-- FEATURE HEADING -->
         <div class="sim-heading">
-          <p class="eyebrow">MEDUCATE INTERACTIVE SIMULATOR</p>
-          <h2>Real-Life Health Decision Simulator</h2>
-          <p>
-            Practice making safer health decisions through
-            interactive fictional patient scenarios.
+          <p class="eyebrow">
+            MEDUCATE 2.0 | BARANGAY CAA
+          </p>
+          <h2 id="simHeading">
+            Real-Life Health Decision Simulator
+          </h2>
+          <p id="simDescription">
+            Practice making informed health decisions
+            through fictional patient scenarios.
           </p>
         </div>
 
         <!-- SCREEN 1: SCENARIO SELECTION -->
         <div id="simHome">
           <div class="sim-banner">
-            <span>LEARN THROUGH REAL-LIFE SITUATIONS</span>
-            <h3>What Would You Do?</h3>
-            <p>
-              Explore a patient scenario, make three decisions,
-              and discover the reasoning behind each choice.
+            <span>LEARN THROUGH EXPERIENCE</span>
+            <h3 id="simWelcome">
+              Every Decision Matters
+            </h3>
+            <p id="simIntro">
+              Explore realistic situations and discover
+              how your decisions influence what happens next.
             </p>
           </div>
-
-          <h3>Choose a Patient Scenario</h3>
-
-          <div class="sim-topic-grid">
-            <button class="sim-topic-card" data-scenario="hypertension">
-              <span class="sim-topic-icon">♥</span>
-              <strong>Hypertension</strong>
-              <small>Home Blood Pressure Monitoring</small>
-              <span>Start Scenario →</span>
-            </button>
-
-            <button class="sim-topic-card" data-scenario="diabetes">
-              <span class="sim-topic-icon">✚</span>
-              <strong>Diabetes Mellitus</strong>
-              <small>Recognizing Low Blood Sugar</small>
-              <span>Start Scenario →</span>
-            </button>
-
-            <button class="sim-topic-card" data-scenario="medication">
-              <span class="sim-topic-icon">✚</span>
-              <strong>Medication Safety</strong>
-              <small>Understanding Prescriptions</small>
-              <span>Start Scenario →</span>
-            </button>
-
-            <button class="sim-topic-card" data-scenario="literacy">
-              <span class="sim-topic-icon">◎</span>
-              <strong>Digital Health Literacy</strong>
-              <small>Evaluating Online Medical Claims</small>
-              <span>Start Scenario →</span>
-            </button>
+          <p id="simNotice" class="sim-notice">
+            All patient profiles and situations are fictional
+            and created for educational purposes.
+          </p>
+          <h3 id="simChooseHeading">
+            Choose a Patient Scenario
+          </h3>
+          <div class="sim-topic-grid"
+              id="simTopicGrid">
           </div>
         </div>
 
-        <!-- SCREEN 2: INTERACTIVE SCENARIO -->
+        <!-- SCREEN 2: ACTIVE SIMULATION -->
         <div id="simGame" hidden>
-
           <div class="sim-status">
-            <span id="simTopicName"></span>
+            <div>
+              <small id="simCurrentLabel">
+                CURRENT SCENARIO
+              </small>
+              <strong id="simTopicName"></strong>
+            </div>
             <span id="simScore">0 / 30 points</span>
           </div>
-
           <div class="sim-progress-label">
-            <span id="simStepLabel">Decision 1 of 3</span>
+            <span id="simStepLabel">
+              Decision 1 of 3
+            </span>
             <span id="simPercent">0%</span>
           </div>
-
           <div class="sim-progress-track">
             <div id="simProgressFill"></div>
           </div>
+          <div class="sim-game-layout">
 
-          <div class="sim-case-card">
-            <span class="sim-case-label">PATIENT SCENARIO</span>
-            <h3 id="simCaseTitle"></h3>
-            <p id="simSituation"></p>
+            <!-- LEFT COLUMN: PATIENT AND SITUATION -->
+            <article class="sim-patient-card">
+              <div class="sim-patient-header">
+                <div id="simPatientAvatar"
+                    class="sim-patient-avatar"
+                    aria-hidden="true">
+                </div>
+                <div>
+                  <h3 id="simPatientName"></h3>
+                  <p>Barangay CAA, Las Piñas City</p>
+                  <small id="simFictionalLabel">
+                    Fictional patient
+                  </small>
+                </div>
+              </div>
+              <img id="simPatientImage"
+                  class="sim-patient-image"
+                  alt=""
+                  hidden>
+              <div class="sim-situation-content">
+                <span class="sim-case-label"
+                      id="simSituationLabel">
+                  CURRENT SITUATION
+                </span>
+                <h3 id="simCaseTitle"></h3>
+                <p id="simSituation"></p>
+              </div>
+            </article>
 
-            <div class="sim-question-box">
-              <h4>What would you do?</h4>
+            <!-- RIGHT COLUMN: DECISIONS -->
+            <div class="sim-decision-panel">
+              <span class="sim-case-label"
+                    id="simDecisionLabel">
+                YOUR DECISION
+              </span>
+              <h3 id="simQuestion">
+                What would you do?
+              </h3>
+              <p id="simInstruction">
+                Read the situation carefully and
+                select the most appropriate action.
+              </p>
               <div id="simChoices"></div>
             </div>
+          </div>
 
-            <div id="simFeedback" class="sim-feedback"
-                aria-live="polite" hidden>
-              <h4 id="simFeedbackTitle"></h4>
-              <p id="simFeedbackText"></p>
+          <!-- EDUCATIONAL FEEDBACK -->
+          <div id="simFeedback"
+              class="sim-feedback"
+              aria-live="polite"
+              hidden>
+            <h4 id="simFeedbackTitle"></h4>
+            <p id="simFeedbackText"></p>
+            <div class="sim-feedback-grid">
+              <div class="sim-feedback-detail">
+                <h4 id="simConsequenceLabel">
+                  What Happens Next?
+                </h4>
+                <p id="simConsequence"></p>
+              </div>
+              <div class="sim-feedback-detail">
+                <h4 id="simLessonLabel">
+                  Key Learning Point
+                </h4>
+                <p id="simLearningPoint"></p>
+              </div>
             </div>
-
-            <button id="simNext" class="sim-next-button" hidden>
-              Continue →
+            <div class="sim-reference">
+              <h4 id="simSourceLabel">
+                Credible Reference
+              </h4>
+              <a id="simSourceLink"
+                target="_blank"
+                rel="noopener noreferrer">
+              </a>
+            </div>
+          </div>
+          <div class="sim-next-area">
+            <button id="simNext"
+                    class="sim-next-button"
+                    hidden>
+              Continue Scenario →
             </button>
           </div>
         </div>
 
         <!-- SCREEN 3: RESULTS -->
-        <div id="simResults" class="sim-results" hidden>
+        <div id="simResults"
+            class="sim-results"
+            hidden>
           <div class="sim-result-icon">✓</div>
-
-          <h2>Scenario Completed!</h2>
-          <p>You finished all three health decisions.</p>
-
+          <h2 id="simResultTitle">
+            Scenario Completed!
+          </h2>
+          <p id="simResultDescription">
+            You have completed your health decision journey.
+          </p>
           <h3 id="simFinalScore">0 / 30</h3>
           <p id="simResultMessage"></p>
-
+          <div class="sim-result-summary">
+            <div>
+              <strong id="simCorrectCount">0</strong>
+              <span id="simCorrectLabel">
+                Appropriate Decisions
+              </span>
+            </div>
+            <div>
+              <strong id="simReviewCount">0</strong>
+              <span id="simReviewLabel">
+                Decisions to Review
+              </span>
+            </div>
+          </div>
+          <div id="simDecisionReview"
+              class="sim-decision-review">
+          </div>
           <div class="sim-result-actions">
-            <button id="simReplay" class="sim-next-button">
+            <button id="simReplay"
+                    class="sim-next-button">
               Try Again ↻
             </button>
-
-            <button id="simChoose" class="secondary-button">
+            <button id="simChoose"
+                    class="secondary-button">
               Choose Another Scenario
             </button>
           </div>
         </div>
-
       </section>
 
+
+      
       <footer class="footer">
         <strong>Meducate</strong>
         <p>
           A Nursing Informatics Educational Project
           for Barangay CAA, Las Piñas City.
         </p>
-
         <small>
           For educational purposes only. This website does not
           replace professional medical advice, diagnosis, or treatment.
         </small>
+        <div>
+          <button type="button"
+                  id="footerPrivacyButton"
+                  class="footer-privacy-button">
+            Privacy &amp; Safety
+          </button>
+        </div>
       </footer>
 
     </main>
   </div>
 
+
+<!-- ======================================
+     MEDUCATE 2.0 - PRIVACY AND SAFETY
+======================================= -->
+<dialog id="privacyDialog"
+        class="privacy-dialog"
+        aria-labelledby="privacyTitle">
+  <div class="privacy-header">
+    <div class="privacy-header-icon"
+         aria-hidden="true">
+      ✓
+    </div>
+    <div>
+      <span class="privacy-eyebrow">
+        RESPONSIBLE NURSING INFORMATICS
+      </span>
+      <h2 id="privacyTitle">
+        Privacy &amp; Safety
+      </h2>
+      <p id="privacySubtitle">
+        Your learning experience, your privacy.
+      </p>
+    </div>
+    <button type="button"
+            id="closePrivacyButton"
+            class="privacy-close"
+            aria-label="Close privacy information">
+      &times;
+    </button>
+  </div>
+
+  <!-- LANGUAGE OPTIONS -->
+  <div class="language-toolbar">
+    <span class="language-label">
+      Language / Wika
+    </span>
+    <div class="language-options">
+      <button type="button"
+              id="privacyEnglish"
+              class="language-button active"
+              aria-pressed="true">
+        English
+      </button>
+      <button type="button"
+              id="privacyFilipino"
+              class="language-button"
+              aria-pressed="false">
+        Filipino
+      </button>
+    </div>
+  </div>
+
+  <!-- PRIVACY INTRODUCTION -->
+
+  <p id="privacyIntroduction"
+     class="privacy-introduction">
+    Meducate is an educational prototype developed
+    for adults with hypertension in Barangay CAA,
+    Las Piñas City.
+  </p>
+  <!-- PRIVACY INFORMATION CARDS -->
+  <div class="privacy-info-grid">
+    <article class="privacy-info-card">
+      <span class="privacy-card-number">01</span>
+      <h3 id="privacyAnonymousTitle">
+        Anonymous Learning
+      </h3>
+      <p id="privacyAnonymousText">
+        Meducate does not require account registration,
+        names, contact numbers, personal addresses,
+        or medical records.
+      </p>
+    </article>
+    <article class="privacy-info-card">
+      <span class="privacy-card-number">02</span>
+      <h3 id="privacyStorageTitle">
+        Temporary Progress Storage
+      </h3>
+      <p id="privacyStorageText">
+        Completed learning topics are temporarily
+        stored in your browser using session storage.
+        Progress normally expires when the tab
+        session ends.
+      </p>
+    </article>
+    <article class="privacy-info-card">
+      <span class="privacy-card-number">03</span>
+      <h3 id="privacyDatabaseTitle">
+        No Meducate Database
+      </h3>
+      <p id="privacyDatabaseText">
+        Learning progress and activity answers are
+        not submitted to a Meducate database.
+        Challenge and simulator answers are kept
+        temporarily during the activity.
+      </p>
+    </article>
+    <article class="privacy-info-card">
+      <span class="privacy-card-number">04</span>
+      <h3 id="privacyExternalTitle">
+        External Websites
+      </h3>
+      <p id="privacyExternalText">
+        Meducate contains links to external health
+        resources. These websites and our hosting
+        provider may process technical information
+        according to their own privacy policies.
+      </p>
+    </article>
+  </div>
+
+  <!-- EDUCATIONAL SAFETY -->
+  <div class="privacy-safety-card">
+    <h3 id="privacySafetyTitle">
+      Educational Safety
+    </h3>
+    <p id="privacySafetyText">
+      Meducate provides general health education.
+      It does not diagnose medical conditions,
+      prescribe medication, or replace professional
+      medical advice.
+    </p>
+    <p id="privacyEmergencyText">
+      For medical emergencies, seek immediate
+      professional medical assistance. Do not delay
+      treatment while using this website.
+    </p>
+  </div>
+
+  <!-- DATA MANAGEMENT -->
+  <div class="privacy-data-card">
+    <h3 id="privacyManageTitle">
+      Manage Your Learning Data
+    </h3>
+    <p id="privacyManageText">
+      You may clear your saved learning progress
+      and current learning activities at any time.
+    </p>
+    <button type="button"
+            id="clearProgressButton"
+            class="privacy-reset-button">
+      Clear Learning Progress
+    </button>
+    <small id="privacyResetNotice">
+      Resetting progress will reload the website
+      and cannot be undone.
+    </small>
+  </div>
+  <div class="privacy-footer">
+    <button type="button"
+            id="privacyDoneButton"
+            class="privacy-done-button">
+      Done
+    </button>
+  </div>
+</dialog>
+
+
   <!-- Our JavaScript file -->
   <script src="./js/lessons.js"></script>
+  <script src="./js/challenges.js"></script>
+  <script src="./js/simulator.js"></script>
   <script src="./js/script.js"></script>
 </body>
 </html>
